@@ -1,0 +1,30 @@
+import { useEffect, useRef } from 'react';
+
+// Scroll-reveal wrapper: fades/slides content in when it enters the viewport.
+export default function Reveal({ children, className = '', as: Tag = 'div' }) {
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <Tag ref={ref} className={`reveal ${className}`.trim()}>
+      {children}
+    </Tag>
+  );
+}
