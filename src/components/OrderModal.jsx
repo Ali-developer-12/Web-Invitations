@@ -14,6 +14,10 @@ export default function OrderModal({ plan, onClose }) {
   const [errors, setErrors] = useState({});
   const dialogRef = useRef(null);
   const firstFieldRef = useRef(null);
+  // Keep the latest onClose in a ref so the mount effect below runs once,
+  // even though parents pass a fresh inline arrow on every render.
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
 
   const selectedPlan = PRICING_PLANS.find((p) => p.id === planId) ?? PRICING_PLANS[1];
 
@@ -26,7 +30,7 @@ export default function OrderModal({ plan, onClose }) {
     const onKeyDown = (event) => {
       if (event.key === 'Escape') {
         event.preventDefault();
-        onClose();
+        onCloseRef.current();
         return;
       }
       if (event.key !== 'Tab' || !dialogRef.current) return;
@@ -52,7 +56,7 @@ export default function OrderModal({ plan, onClose }) {
       document.body.style.overflow = previousOverflow;
       if (previouslyFocused instanceof HTMLElement) previouslyFocused.focus();
     };
-  }, [onClose]);
+  }, []);
 
   const submit = (event) => {
     event.preventDefault();
@@ -61,7 +65,9 @@ export default function OrderModal({ plan, onClose }) {
     if (!eventType) nextErrors.eventType = 'Please choose your occasion.';
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) {
-      const firstError = dialogRef.current?.querySelector('[aria-invalid="true"]');
+      const firstError =
+        dialogRef.current?.querySelector('[aria-invalid="true"]') ??
+        dialogRef.current?.querySelector('.chip-row .chip');
       firstError?.focus();
       return;
     }
@@ -137,7 +143,6 @@ export default function OrderModal({ plan, onClose }) {
                   type="button"
                   className={`chip${eventType === cat.name ? ' selected' : ''}`}
                   aria-pressed={eventType === cat.name}
-                  aria-invalid={Boolean(errors.eventType)}
                   onClick={() => setEventType(cat.name)}
                 >
                   <span aria-hidden="true">{cat.icon}</span> {cat.name}
@@ -153,6 +158,7 @@ export default function OrderModal({ plan, onClose }) {
               <input
                 id="order-date"
                 type="date"
+                min={new Date().toISOString().slice(0, 10)}
                 value={date}
                 onChange={(event) => setDate(event.target.value)}
               />
