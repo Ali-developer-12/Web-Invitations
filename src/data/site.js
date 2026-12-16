@@ -9,6 +9,7 @@ export function whatsappLink(message) {
 export const NAV_LINKS = [
   { id: 'home', label: 'Home' },
   { id: 'templates', label: 'Templates' },
+  { id: 'builder', label: 'Create Preview' },
   { id: 'pricing', label: 'Pricing' },
   { id: 'how-it-works', label: 'How It Works' },
   { id: 'faq', label: 'FAQ' },
