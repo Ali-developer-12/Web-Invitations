@@ -1,11 +1,17 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { CATEGORIES, whatsappLink } from '../data/site.js';
 import { TEMPLATES } from '../data/templates.js';
 
 const FILTERS = [{ id: 'all', name: 'All', icon: '✦' }, ...CATEGORIES];
 
+function categoryFromHash() {
+  const query = window.location.hash.split('?')[1] ?? '';
+  const id = new URLSearchParams(query).get('category');
+  return FILTERS.some((item) => item.id === id) ? id : 'all';
+}
+
 export default function Templates() {
-  const [filter, setFilter] = useState('all');
+  const [filter, setFilter] = useState(categoryFromHash);
   const [query, setQuery] = useState('');
   const tabRefs = useRef([]);
 
@@ -22,6 +28,22 @@ export default function Templates() {
     });
   }, [filter, query]);
 
+  // Footer occasion links (/#/templates?category=wedding) land pre-filtered,
+  // and changing the filter updates the shareable URL without a page jump.
+  useEffect(() => {
+    const onHashChange = () => setFilter(categoryFromHash());
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  const chooseFilter = (id) => {
+    setFilter(id);
+    const target = id === 'all' ? '#/templates' : `#/templates?category=${id}`;
+    if (window.location.hash !== target) {
+      window.history.replaceState(null, '', target);
+    }
+  };
+
   const onTabKeyDown = (event, index) => {
     let next = null;
     if (event.key === 'ArrowRight') next = (index + 1) % FILTERS.length;
@@ -30,7 +52,7 @@ export default function Templates() {
     if (event.key === 'End') next = FILTERS.length - 1;
     if (next === null) return;
     event.preventDefault();
-    setFilter(FILTERS[next].id);
+    chooseFilter(FILTERS[next].id);
     tabRefs.current[next]?.focus();
   };
 
@@ -62,7 +84,7 @@ export default function Templates() {
                   aria-controls="template-results"
                   tabIndex={filter === item.id ? 0 : -1}
                   className={`filter-tab${filter === item.id ? ' active' : ''}`}
-                  onClick={() => setFilter(item.id)}
+                  onClick={() => chooseFilter(item.id)}
                   onKeyDown={(event) => onTabKeyDown(event, index)}
                 >
                   <span aria-hidden="true">{item.icon}</span> {item.name}
@@ -117,7 +139,7 @@ export default function Templates() {
                       <h2>{tpl.name}</h2>
                       <p>{tpl.description}</p>
                       <p className="demo-note">
-                        Demo template coming soon — team to add the live preview here.
+                        Live demo arriving soon — order this style and we will build it around your event.
                       </p>
                       {/* TODO: WHATSAPP_NUMBER in src/data/site.js is a placeholder — replace with the real number. */}
                       <a
@@ -144,7 +166,7 @@ export default function Templates() {
                   <button
                     type="button"
                     className="btn btn-ghost"
-                    onClick={() => { setQuery(''); setFilter('all'); }}
+                    onClick={() => { setQuery(''); chooseFilter('all'); }}
                   >
                     Clear search & filters
                   </button>
