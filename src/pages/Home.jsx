@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import Reveal from '../components/Reveal.jsx';
 import OrderModal from '../components/OrderModal.jsx';
+import PlanCard from '../components/PlanCard.jsx';
+import FaqAccordion from '../components/FaqAccordion.jsx';
 import { CATEGORIES, FAQS, PRICING_PLANS, whatsappLink } from '../data/site.js';
 
 // TODO (team): replace placeholder template teasers with real template demos.
@@ -20,7 +22,7 @@ const STEPS = [
     text: 'Tap Buy and you land on our WhatsApp. Share names, date, venue and photos — we do the rest.',
   },
   {
-    title: 'Share one magic link',
+    title: 'Share one beautiful link',
     text: 'Within 2–3 days you receive your animated invitation link. Send it to guests and watch RSVPs arrive.',
   },
 ];
@@ -53,7 +55,6 @@ function HeroCard() {
 }
 
 export default function Home({ onNavigate }) {
-  const [openFaq, setOpenFaq] = useState(0);
   const [orderPlan, setOrderPlan] = useState(null);
 
   return (
@@ -82,7 +83,6 @@ export default function Home({ onNavigate }) {
               </button>
             </div>
             <p className="hero-note">
-              <span className="hero-stars" aria-hidden="true">★★★★★</span>{' '}
               Free preview first · Ready in 2–3 days · One link for every guest
             </p>
           </div>
@@ -93,7 +93,7 @@ export default function Home({ onNavigate }) {
       {/* Trust stats — TODO (team): replace with real numbers as orders come in. */}
       <section className="stats" aria-label="Bytellia Invitations in numbers">
         <div className="container stats-grid">
-          <div><strong>2–3 days</strong><span>average delivery</span></div>
+          <div><strong>2–3 days</strong><span>typical delivery</span></div>
           <div><strong>1 link</strong><span>for every guest</span></div>
           <div><strong>6+</strong><span>occasion styles</span></div>
           <div><strong>WhatsApp</strong><span>easy ordering &amp; support</span></div>
@@ -128,7 +128,7 @@ export default function Home({ onNavigate }) {
           <Reveal className="section-head">
             <span className="eyebrow">How it works</span>
             <h2>From idea to inbox in three steps</h2>
-            <p>No design skills needed. You share the details, we craft the magic.</p>
+            <p>No design skills needed. You share the details, we design it for you.</p>
           </Reveal>
           <div className="steps">
             {STEPS.map((step, i) => (
@@ -160,7 +160,7 @@ export default function Home({ onNavigate }) {
                   <div className="template-body">
                     <span className="tag">{tpl.occasion}</span>
                     <h3>{tpl.name}</h3>
-                    <p>Template coming soon — team to add the live demo here.</p>
+                    <p>Live demo arriving soon — order this style and we will build it around your event.</p>
                   </div>
                 </article>
               </Reveal>
@@ -185,53 +185,10 @@ export default function Home({ onNavigate }) {
           <div className="pricing-grid">
             {PRICING_PLANS.map((plan) => (
               <Reveal key={plan.id}>
-                <article className={`plan${plan.featured ? ' featured' : ''}`}>
-                  {plan.featured && <span className="badge">Most popular</span>}
-                  <h3>{plan.name}</h3>
-                  <p className="price">
-                    ${plan.price} <small>/ invitation</small>
-                  </p>
-                  <p className="tagline">{plan.tagline}</p>
-                  <ul>
-                    {plan.features.map((feature) => (
-                      <li key={feature}>{feature}</li>
-                    ))}
-                  </ul>
-                  <button
-                    type="button"
-                    className={`btn ${plan.featured ? 'btn-gold' : 'btn-primary'}`}
-                    onClick={() => setOrderPlan(plan)}
-                    aria-haspopup="dialog"
-                    aria-label={`Buy the ${plan.name} plan for $${plan.price}`}
-                  >
-                    Buy {plan.name}
-                  </button>
-                </article>
+                <PlanCard plan={plan} onBuy={setOrderPlan} />
               </Reveal>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* Testimonials — PLACEHOLDER: do not present as real reviews. Replace with real customer words. */}
-      <section className="section">
-        <div className="container">
-          <Reveal className="section-head">
-            <span className="eyebrow">Kind words</span>
-            <h2>Hosts who celebrated with us</h2>
-          </Reveal>
-          <div className="quote-grid">
-            {[1, 2, 3].map((n) => (
-              <Reveal key={n}>
-                <article className="quote">
-                  <div className="stars" aria-hidden="true">★★★★★</div>
-                  <p>Customer review coming soon — our team will add real testimonials here.</p>
-                  <strong>Placeholder testimonial</strong>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-          <p className="placeholder-note">Sample layout only — real reviews will replace these placeholders.</p>
         </div>
       </section>
 
@@ -242,24 +199,7 @@ export default function Home({ onNavigate }) {
             <span className="eyebrow">Questions</span>
             <h2>Frequently asked questions</h2>
           </Reveal>
-          <div className="faq-list">
-            {FAQS.slice(0, 3).map((faq, i) => (
-              <div className="faq-item" key={faq.q}>
-                <button
-                  type="button"
-                  id={`home-faq-button-${i}`}
-                  className="faq-q"
-                  aria-expanded={openFaq === i}
-                  aria-controls={`home-faq-panel-${i}`}
-                  onClick={() => setOpenFaq(openFaq === i ? -1 : i)}
-                >
-                  {faq.q}
-                  <span aria-hidden="true">{openFaq === i ? '−' : '+'}</span>
-                </button>
-                {openFaq === i && <p className="faq-a" id={`home-faq-panel-${i}`} role="region" aria-labelledby={`home-faq-button-${i}`}>{faq.a}</p>}
-              </div>
-            ))}
-          </div>
+          <FaqAccordion items={FAQS.slice(0, 3)} idPrefix="home" />
           <p style={{ textAlign: 'center', marginTop: 32 }}>
             <button type="button" className="btn btn-ghost" onClick={() => onNavigate('faq')}>
               Read all FAQs

@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import Reveal from '../components/Reveal.jsx';
 import OrderModal from '../components/OrderModal.jsx';
+import PlanCard from '../components/PlanCard.jsx';
+import FaqAccordion from '../components/FaqAccordion.jsx';
 import { FAQS, PRICING_PLANS, whatsappLink } from '../data/site.js';
 import { ADD_ONS, PLAN_COMPARISON } from '../data/pricing.js';
 
@@ -11,7 +13,6 @@ function CellValue({ value }) {
 }
 
 export default function Pricing({ onNavigate }) {
-  const [openFaq, setOpenFaq] = useState(0);
   const [orderPlan, setOrderPlan] = useState(null);
 
   return (
@@ -37,25 +38,12 @@ export default function Pricing({ onNavigate }) {
           <div className="pricing-grid">
             {PRICING_PLANS.map((plan) => (
               <Reveal key={plan.id}>
-                <article className={`plan${plan.featured ? ' featured' : ''}`}>
-                  {plan.featured && <span className="badge">Most popular</span>}
-                  <h2>{plan.name}</h2>
-                  <p className="price">${plan.price} <small>/ invitation</small></p>
-                  <p className="tagline">{plan.tagline}</p>
-                  <ul>
-                    {plan.features.map((feature) => <li key={feature}>{feature}</li>)}
-                  </ul>
-                  <button
-                    type="button"
-                    className={`btn ${plan.featured ? 'btn-gold' : 'btn-primary'}`}
-                    onClick={() => setOrderPlan(plan)}
-                    aria-haspopup="dialog"
-                    aria-label={`Buy the ${plan.name} plan for $${plan.price}`}
-                  >
-                    Buy {plan.name}
-                  </button>
-                  <p className="plan-note">See your preview before you pay.</p>
-                </article>
+                <PlanCard
+                  plan={plan}
+                  headingLevel={2}
+                  onBuy={setOrderPlan}
+                  note="See your preview before you pay."
+                />
               </Reveal>
             ))}
           </div>
@@ -129,7 +117,6 @@ export default function Pricing({ onNavigate }) {
                   <h3>{addon.name}</h3>
                   <p>{addon.description}</p>
                   <strong>{addon.price}</strong>
-                  <small>TODO: team to confirm final price</small>
                 </article>
               </Reveal>
             ))}
@@ -143,34 +130,7 @@ export default function Pricing({ onNavigate }) {
             <span className="eyebrow">Pricing questions</span>
             <h2>Before you decide</h2>
           </Reveal>
-          <div className="faq-list">
-            {FAQS.slice(0, 4).map((faq, i) => {
-              const panelId = `pricing-faq-panel-${i}`;
-              const buttonId = `pricing-faq-button-${i}`;
-              return (
-                <div className="faq-item" key={faq.q}>
-                  <h3 className="faq-heading">
-                    <button
-                      type="button"
-                      id={buttonId}
-                      className="faq-q"
-                      aria-expanded={openFaq === i}
-                      aria-controls={panelId}
-                      onClick={() => setOpenFaq(openFaq === i ? -1 : i)}
-                    >
-                      {faq.q}
-                      <span aria-hidden="true">{openFaq === i ? '−' : '+'}</span>
-                    </button>
-                  </h3>
-                  {openFaq === i && (
-                    <p className="faq-a" id={panelId} role="region" aria-labelledby={buttonId}>
-                      {faq.a}
-                    </p>
-                  )}
-                </div>
-              );
-            })}
-          </div>
+          <FaqAccordion items={FAQS.slice(0, 4)} idPrefix="pricing" />
           <p className="center-actions">
             <button type="button" className="btn btn-ghost" onClick={() => onNavigate('templates')}>
               Browse templates first
