@@ -1,13 +1,14 @@
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import Navbar from './components/Navbar.jsx';
 import Footer from './components/Footer.jsx';
-import { whatsappLink } from './data/site.js';
 
 // Code-split every page: visitors only download the page they open.
 const Home = lazy(() => import('./pages/Home.jsx'));
 const Templates = lazy(() => import('./pages/Templates.jsx'));
 const Pricing = lazy(() => import('./pages/Pricing.jsx'));
 const HowItWorks = lazy(() => import('./pages/HowItWorks.jsx'));
+const Builder = lazy(() => import('./pages/Builder.jsx'));
+const Faq = lazy(() => import('./pages/Faq.jsx'));
 
 const PAGE_TITLES = {
   home: 'Bytellia Invitations — Animated Digital Invitations',
@@ -15,32 +16,8 @@ const PAGE_TITLES = {
   pricing: 'Pricing — Bytellia Invitations',
   'how-it-works': 'How It Works — Bytellia Invitations',
   faq: 'FAQ — Bytellia Invitations',
+  builder: 'Create Your Preview — Bytellia Invitations',
 };
-
-// TODO Day 3: replace FaqPlaceholder with the full FAQ page.
-function FaqPlaceholder({ onNavigate }) {
-  return (
-    <main className="placeholder-page container">
-      <span className="big-icon" aria-hidden="true">💬</span>
-      <h1>Frequently Asked Questions</h1>
-      <p>
-        The full FAQ page arrives on Day 3. For anything urgent, message us on
-        WhatsApp and we will reply quickly.
-      </p>
-      <a
-        className="btn btn-primary"
-        href={whatsappLink('Hello Bytellia Invitations! I have a question.')}
-        target="_blank"
-        rel="noreferrer"
-      >
-        Ask on WhatsApp
-      </a>{' '}
-      <button type="button" className="btn btn-ghost" onClick={() => onNavigate('home')}>
-        Back to home
-      </button>
-    </main>
-  );
-}
 
 function PageSkeleton() {
   return (
@@ -83,7 +60,8 @@ export default function App() {
           {page === 'templates' && <Templates onNavigate={setPage} />}
           {page === 'pricing' && <Pricing onNavigate={setPage} />}
           {page === 'how-it-works' && <HowItWorks onNavigate={setPage} />}
-          {page === 'faq' && <FaqPlaceholder onNavigate={setPage} />}
+          {page === 'builder' && <Builder onNavigate={setPage} />}
+          {page === 'faq' && <Faq onNavigate={setPage} />}
         </Suspense>
       </div>
       <Footer onNavigate={setPage} />
