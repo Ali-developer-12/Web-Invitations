@@ -54,6 +54,24 @@ npm run build
       available; add real stats once the first orders are delivered.
 - [ ] Add a real `og:image` (1200×630) in `index.html` for WhatsApp share
       previews; rename the file whenever the artwork changes.
+- [ ] Confirm the launch domain. Canonical, Open Graph, `robots.txt` and
+      `sitemap.xml` currently assume `invitations.bytellia.com`.
+- [ ] Have the Privacy and Terms pages (`src/pages/Legal.jsx`) reviewed;
+      add the legal business name and a contact email.
+
+## Audit pass (16 Dec 2026, after Day 3)
+
+Full check of code, UX, mobile, accessibility, performance, SEO and copy.
+Fixed: error boundary (no blank page on chunk failure), real shareable
+anchor links in nav/footer, template category deep links
+(`#/templates?category=wedding`), a real 404 page, Privacy + Terms pages,
+per-page titles/meta descriptions, structured data (Organization, WebSite,
+FAQPage), `robots.txt` + `sitemap.xml` + web manifest, builder details
+saved on-device, order-modal focus bug, shared PlanCard/FaqAccordion
+components (no duplicated pricing/FAQ code), dead CSS removed, unverified
+claims ("most loved", "most popular", "average delivery") replaced with
+honest wording, sticky mobile Free-preview/WhatsApp bar, vendor chunk
+split for caching. All text/background colour pairs pass WCAG AA contrast.
 
 ## Deploy (Cloudflare Pages)
 
