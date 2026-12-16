@@ -29,7 +29,9 @@ npm run build
 ## 3-day build plan
 
 - **Day 1 (done):** Project setup, theme, navbar/footer, animated home page.
-- **Day 2:** Templates gallery page, Pricing page (3 plans), How It Works page.
+- **Day 2 (done):** Templates gallery (filters + search), Pricing page
+  (3 plans, comparison table, add-ons), How It Works page (4 steps, demo
+  RSVP form, one-link-many-functions), code-split pages, UX/performance pass.
 - **Day 3:** FAQ page, order flow polish (Buy → WhatsApp with details),
   final responsive/accessibility pass, deploy.
 
@@ -41,6 +43,10 @@ npm run build
       (`WHATSAPP_NUMBER`) with the real business number.
 - [ ] Replace placeholder testimonials with real customer reviews once available.
 - [ ] Add real stats once the first orders are delivered.
+- [ ] Confirm add-on prices in `src/data/site.js` (`ADD_ONS` in `src/data/pricing.js` — currently
+      marked TODO in the UI).
+- [ ] Confirm the free-preview / pay-when-happy policy wording on the
+      Pricing page before launch.
 
 ## Brand
 
