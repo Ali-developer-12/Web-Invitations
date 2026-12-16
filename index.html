@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0B1226" />
+    <title>Bytellia Invitations — Animated Digital Invitations for Weddings, Birthdays &amp; Parties</title>
+    <meta
+      name="description"
+      content="Beautiful animated digital invitations for weddings, birthdays, baby showers, Christmas, New Year and corporate events. One shareable link, RSVP tracking, ready in days."
+    />
+    <!-- TODO (team): confirm the launch domain; canonical/og/sitemap/robots
+         all assume invitations.bytellia.com. -->
+    <link rel="canonical" href="https://invitations.bytellia.com/" />
+    <!-- WhatsApp/social share preview. TODO (team): add a real og:image (1200x630)
+         once brand artwork is ready; rename the file when it changes so
+         WhatsApp does not keep showing a cached old preview. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Bytellia Invitations" />
+    <meta property="og:url" content="https://invitations.bytellia.com/" />
+    <meta property="og:title" content="Bytellia Invitations — Animated Digital Invitations" />
+    <meta
+      property="og:description"
+      content="One beautiful animated link for weddings, birthdays and parties — envelope opening, countdown, RSVP. Free sample preview, ready in days."
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Bytellia Invitations — Animated Digital Invitations" />
+    <meta
+      name="twitter:description"
+      content="One beautiful animated link for weddings, birthdays and parties — envelope opening, countdown, RSVP. Free sample preview."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <!-- Structured data: honest facts only (no ratings/reviews until real). -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://invitations.bytellia.com/#organization",
+            "name": "Bytellia Invitations",
+            "url": "https://invitations.bytellia.com/",
+            "parentOrganization": { "@type": "Organization", "name": "Bytellia", "url": "https://bytellia.com" },
+            "description": "Animated digital invitations for weddings, birthdays, baby showers, Christmas, New Year and corporate events.",
+            "areaServed": ["GB", "US"]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://invitations.bytellia.com/#website",
+            "url": "https://invitations.bytellia.com/",
+            "name": "Bytellia Invitations",
+            "publisher": { "@id": "https://invitations.bytellia.com/#organization" },
+            "inLanguage": "en"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Can I see my invitation before I pay?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. We prepare a preview with your real details first, with a small SAMPLE watermark on it. Check the names, date and design, ask for tweaks, and only pay when you are happy to share it. The watermark is removed from your final link."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is the price per guest or per invitation?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Per invitation, always. Invite 20 guests or 500 — the price stays the same, and there are no printing or postage costs."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do guests receive the invitation?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "You get one private link. Share it on WhatsApp, email or social media. Guests tap the link, open the envelope animation, and see everything — no app, no download, no login."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How long does my invitation take?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Essential and Premium invitations are ready within 2 days of receiving your details. Luxury custom designs take up to 3 days."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <p style="padding: 24px; text-align: center; font-family: sans-serif;">
+        Bytellia Invitations needs JavaScript to show animated invitation
+        previews. Please enable JavaScript, or message us on WhatsApp to order.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# TODO (team): update the domain if the site launches somewhere else.
+Sitemap: https://invitations.bytellia.com/sitemap.xml
