@@ -1,69 +1,21 @@
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import Navbar from './components/Navbar.jsx';
 import Footer from './components/Footer.jsx';
-import Home from './pages/Home.jsx';
 import { whatsappLink } from './data/site.js';
 
-// TODO Day 2: replace TemplatesPlaceholder with the full Templates gallery page.
-function TemplatesPlaceholder({ onNavigate }) {
-  return (
-    <main className="placeholder-page container">
-      <span className="big-icon" aria-hidden="true">🎨</span>
-      <h1>Templates</h1>
-      <p>
-        Our full template gallery is on its way (Day 2). Wedding, birthday,
-        Christmas, New Year, baby shower and corporate designs will live here —
-        the team is adding the real template demos.
-      </p>
-      <a
-        className="btn btn-primary"
-        href={whatsappLink('Hello Bytellia Invitations! Please show me your invitation templates.')}
-        target="_blank"
-        rel="noreferrer"
-      >
-        Ask for templates on WhatsApp
-      </a>{' '}
-      <button type="button" className="btn btn-ghost" onClick={() => onNavigate('home')}>
-        Back to home
-      </button>
-    </main>
-  );
-}
+// Code-split every page: visitors only download the page they open.
+const Home = lazy(() => import('./pages/Home.jsx'));
+const Templates = lazy(() => import('./pages/Templates.jsx'));
+const Pricing = lazy(() => import('./pages/Pricing.jsx'));
+const HowItWorks = lazy(() => import('./pages/HowItWorks.jsx'));
 
-// TODO Day 2: replace PricingPlaceholder with the full Pricing page (3 plans, comparison, Buy → WhatsApp).
-function PricingPlaceholder({ onNavigate }) {
-  return (
-    <main className="placeholder-page container">
-      <span className="big-icon" aria-hidden="true">💎</span>
-      <h1>Pricing</h1>
-      <p>
-        Essential $29 · Premium $59 · Luxury $99 — one payment per invitation.
-        The full pricing page arrives on Day 2; meanwhile the home page shows
-        every plan with Buy buttons.
-      </p>
-      <button type="button" className="btn btn-primary" onClick={() => onNavigate('home')}>
-        See plans on the home page
-      </button>
-    </main>
-  );
-}
-
-// TODO Day 2: replace HowItWorksPlaceholder with the full How It Works page.
-function HowItWorksPlaceholder({ onNavigate }) {
-  return (
-    <main className="placeholder-page container">
-      <span className="big-icon" aria-hidden="true">✉️</span>
-      <h1>How It Works</h1>
-      <p>
-        Pick a design, send your details on WhatsApp, and share one animated
-        link with your guests. The full step-by-step page arrives on Day 2.
-      </p>
-      <button type="button" className="btn btn-primary" onClick={() => onNavigate('home')}>
-        Back to home
-      </button>
-    </main>
-  );
-}
+const PAGE_TITLES = {
+  home: 'Bytellia Invitations — Animated Digital Invitations',
+  templates: 'Templates — Bytellia Invitations',
+  pricing: 'Pricing — Bytellia Invitations',
+  'how-it-works': 'How It Works — Bytellia Invitations',
+  faq: 'FAQ — Bytellia Invitations',
+};
 
 // TODO Day 3: replace FaqPlaceholder with the full FAQ page.
 function FaqPlaceholder({ onNavigate }) {
@@ -90,21 +42,50 @@ function FaqPlaceholder({ onNavigate }) {
   );
 }
 
+function PageSkeleton() {
+  return (
+    <main className="page-skeleton container" aria-label="Loading page" aria-busy="true">
+      <div className="skeleton skeleton-title" />
+      <div className="skeleton skeleton-line" />
+      <div className="skeleton skeleton-line short" />
+      <div className="skeleton-grid">
+        <div className="skeleton skeleton-card" />
+        <div className="skeleton skeleton-card" />
+        <div className="skeleton skeleton-card" />
+      </div>
+      <span className="sr-only" role="status">Loading…</span>
+    </main>
+  );
+}
+
 export default function App() {
   const [page, setPage] = useState('home');
+  const contentRef = useRef(null);
+  const firstRender = useRef(true);
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.title = PAGE_TITLES[page] || PAGE_TITLES.home;
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    contentRef.current?.focus({ preventScroll: true });
   }, [page]);
 
   return (
     <>
+      <a className="skip-link" href="#main-content">Skip to content</a>
       <Navbar page={page} onNavigate={setPage} />
-      {page === 'home' && <Home onNavigate={setPage} />}
-      {page === 'templates' && <TemplatesPlaceholder onNavigate={setPage} />}
-      {page === 'pricing' && <PricingPlaceholder onNavigate={setPage} />}
-      {page === 'how-it-works' && <HowItWorksPlaceholder onNavigate={setPage} />}
-      {page === 'faq' && <FaqPlaceholder onNavigate={setPage} />}
+      <div id="main-content" ref={contentRef} tabIndex="-1" className="page-enter" key={page}>
+        <Suspense fallback={<PageSkeleton />}>
+          {page === 'home' && <Home onNavigate={setPage} />}
+          {page === 'templates' && <Templates onNavigate={setPage} />}
+          {page === 'pricing' && <Pricing onNavigate={setPage} />}
+          {page === 'how-it-works' && <HowItWorks onNavigate={setPage} />}
+          {page === 'faq' && <FaqPlaceholder onNavigate={setPage} />}
+        </Suspense>
+      </div>
       <Footer onNavigate={setPage} />
     </>
   );
