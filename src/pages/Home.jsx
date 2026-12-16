@@ -254,14 +254,16 @@ export default function Home({ onNavigate }) {
               <div className="faq-item" key={faq.q}>
                 <button
                   type="button"
+                  id={`home-faq-button-${i}`}
                   className="faq-q"
                   aria-expanded={openFaq === i}
+                  aria-controls={`home-faq-panel-${i}`}
                   onClick={() => setOpenFaq(openFaq === i ? -1 : i)}
                 >
                   {faq.q}
                   <span aria-hidden="true">{openFaq === i ? '−' : '+'}</span>
                 </button>
-                {openFaq === i && <p className="faq-a">{faq.a}</p>}
+                {openFaq === i && <p className="faq-a" id={`home-faq-panel-${i}`} role="region" aria-labelledby={`home-faq-button-${i}`}>{faq.a}</p>}
               </div>
             ))}
           </div>
