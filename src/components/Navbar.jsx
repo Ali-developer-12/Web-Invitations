@@ -1,8 +1,15 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { NAV_LINKS, whatsappLink } from '../data/site.js';
 
 export default function Navbar({ page, onNavigate }) {
   const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (event) => { if (event.key === 'Escape') setOpen(false); };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open]);
 
   const go = (id) => {
     onNavigate(id);
@@ -31,12 +38,13 @@ export default function Navbar({ page, onNavigate }) {
           className="nav-toggle"
           aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
+          aria-controls="primary-navigation"
           onClick={() => setOpen((v) => !v)}
         >
           {open ? '✕' : '☰'}
         </button>
 
-        <nav className={`nav-links${open ? ' open' : ''}`} aria-label="Main navigation">
+        <nav id="primary-navigation" className={`nav-links${open ? ' open' : ''}`} aria-label="Main navigation">
           {NAV_LINKS.map((link) => (
             <button
               key={link.id}

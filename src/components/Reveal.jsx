@@ -7,6 +7,13 @@ export default function Reveal({ children, className = '', as: Tag = 'div' }) {
   useEffect(() => {
     const el = ref.current;
     if (!el) return undefined;
+    if (
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      !('IntersectionObserver' in window)
+    ) {
+      el.classList.add('is-visible');
+      return undefined;
+    }
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -16,7 +23,7 @@ export default function Reveal({ children, className = '', as: Tag = 'div' }) {
           }
         });
       },
-      { threshold: 0.15 },
+      { threshold: 0.12, rootMargin: '0px 0px -6% 0px' },
     );
     observer.observe(el);
     return () => observer.disconnect();
