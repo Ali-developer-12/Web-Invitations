@@ -1,18 +1,18 @@
 import { CATEGORIES, NAV_LINKS, whatsappLink } from '../data/site.js';
 
-export default function Footer({ onNavigate }) {
+export default function Footer() {
   return (
     <footer className="footer">
       <div className="container">
         <div className="footer-grid">
           <div>
-            <div className="logo" aria-hidden="true">
+            <a className="logo" href="#/" aria-label="Bytellia Invitations — go to home page">
               <span className="logo-mark">✉️</span>
               <span>
                 bytellia
                 <small>Invitations</small>
               </span>
-            </div>
+            </a>
             <p style={{ marginTop: 16 }}>
               Beautiful animated digital invitations for weddings, birthdays and
               celebrations — one link your guests will love to open.
@@ -24,11 +24,11 @@ export default function Footer({ onNavigate }) {
             <ul>
               {NAV_LINKS.map((link) => (
                 <li key={link.id}>
-                  <button type="button" className="linklike" onClick={() => onNavigate(link.id)}>
-                    {link.label}
-                  </button>
+                  <a href={link.id === 'home' ? '#/' : `#/${link.id}`}>{link.label}</a>
                 </li>
               ))}
+              <li><a href="#/privacy">Privacy policy</a></li>
+              <li><a href="#/terms">Terms of service</a></li>
             </ul>
           </nav>
 
@@ -37,9 +37,7 @@ export default function Footer({ onNavigate }) {
             <ul>
               {CATEGORIES.map((cat) => (
                 <li key={cat.id}>
-                  <button type="button" className="linklike" onClick={() => onNavigate('templates')}>
-                    {cat.name} invitations
-                  </button>
+                  <a href={`#/templates?category=${cat.id}`}>{cat.name} invitations</a>
                 </li>
               ))}
             </ul>
