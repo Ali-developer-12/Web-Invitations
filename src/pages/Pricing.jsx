@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Reveal from '../components/Reveal.jsx';
+import OrderModal from '../components/OrderModal.jsx';
 import { FAQS, PRICING_PLANS, whatsappLink } from '../data/site.js';
 import { ADD_ONS, PLAN_COMPARISON } from '../data/pricing.js';
 
@@ -11,6 +12,7 @@ function CellValue({ value }) {
 
 export default function Pricing({ onNavigate }) {
   const [openFaq, setOpenFaq] = useState(0);
+  const [orderPlan, setOrderPlan] = useState(null);
 
   return (
     <main>
@@ -43,18 +45,15 @@ export default function Pricing({ onNavigate }) {
                   <ul>
                     {plan.features.map((feature) => <li key={feature}>{feature}</li>)}
                   </ul>
-                  {/* TODO: WHATSAPP_NUMBER in src/data/site.js is a placeholder — replace with the real number. */}
-                  <a
+                  <button
+                    type="button"
                     className={`btn ${plan.featured ? 'btn-gold' : 'btn-primary'}`}
-                    href={whatsappLink(
-                      `Hello Bytellia Invitations! I would like to buy the ${plan.name} plan ($${plan.price}). My event details are: `,
-                    )}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`Buy the ${plan.name} plan for $${plan.price} on WhatsApp`}
+                    onClick={() => setOrderPlan(plan)}
+                    aria-haspopup="dialog"
+                    aria-label={`Buy the ${plan.name} plan for $${plan.price}`}
                   >
-                    Buy {plan.name} on WhatsApp
-                  </a>
+                    Buy {plan.name}
+                  </button>
                   <p className="plan-note">See your preview before you pay.</p>
                 </article>
               </Reveal>
@@ -176,12 +175,13 @@ export default function Pricing({ onNavigate }) {
             <button type="button" className="btn btn-ghost" onClick={() => onNavigate('templates')}>
               Browse templates first
             </button>
-            <button type="button" className="btn btn-primary" onClick={() => onNavigate('how-it-works')}>
-              See how it works
+            <button type="button" className="btn btn-primary" onClick={() => onNavigate('builder')}>
+              Create a free preview
             </button>
           </p>
         </div>
       </section>
+      {orderPlan && <OrderModal plan={orderPlan} onClose={() => setOrderPlan(null)} />}
     </main>
   );
 }

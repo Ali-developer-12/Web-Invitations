@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Reveal from '../components/Reveal.jsx';
+import OrderModal from '../components/OrderModal.jsx';
 import { CATEGORIES, FAQS, PRICING_PLANS, whatsappLink } from '../data/site.js';
 
 // TODO (team): replace placeholder template teasers with real template demos.
@@ -53,6 +54,7 @@ function HeroCard() {
 
 export default function Home({ onNavigate }) {
   const [openFaq, setOpenFaq] = useState(0);
+  const [orderPlan, setOrderPlan] = useState(null);
 
   return (
     <main>
@@ -72,22 +74,16 @@ export default function Home({ onNavigate }) {
               venue map. No printing, no postage, ready in days.
             </p>
             <div className="hero-actions">
-              <button type="button" className="btn btn-gold" onClick={() => onNavigate('templates')}>
+              <button type="button" className="btn btn-gold" onClick={() => onNavigate('builder')}>
+                Create my free preview
+              </button>
+              <button type="button" className="btn btn-ghost-light" onClick={() => onNavigate('templates')}>
                 Browse templates
               </button>
-              {/* TODO: WHATSAPP_NUMBER in src/data/site.js is a placeholder — replace with the real number. */}
-              <a
-                className="btn btn-ghost-light"
-                href={whatsappLink('Hello Bytellia Invitations! I would like an animated invitation for my event.')}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Order on WhatsApp
-              </a>
             </div>
             <p className="hero-note">
               <span className="hero-stars" aria-hidden="true">★★★★★</span>{' '}
-              Loved by hosts across the UK &amp; USA · Ready in 2–3 days
+              Free preview first · Ready in 2–3 days · One link for every guest
             </p>
           </div>
           <HeroCard />
@@ -100,7 +96,7 @@ export default function Home({ onNavigate }) {
           <div><strong>2–3 days</strong><span>average delivery</span></div>
           <div><strong>1 link</strong><span>for every guest</span></div>
           <div><strong>6+</strong><span>occasion styles</span></div>
-          <div><strong>24/7</strong><span>WhatsApp support</span></div>
+          <div><strong>WhatsApp</strong><span>easy ordering &amp; support</span></div>
         </div>
       </section>
 
@@ -201,18 +197,15 @@ export default function Home({ onNavigate }) {
                       <li key={feature}>{feature}</li>
                     ))}
                   </ul>
-                  {/* TODO: WHATSAPP_NUMBER in src/data/site.js is a placeholder — replace with the real number. */}
-                  <a
+                  <button
+                    type="button"
                     className={`btn ${plan.featured ? 'btn-gold' : 'btn-primary'}`}
-                    href={whatsappLink(
-                      `Hello Bytellia Invitations! I would like to buy the ${plan.name} plan ($${plan.price}). My event details are: `,
-                    )}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`Buy the ${plan.name} plan for $${plan.price} on WhatsApp`}
+                    onClick={() => setOrderPlan(plan)}
+                    aria-haspopup="dialog"
+                    aria-label={`Buy the ${plan.name} plan for $${plan.price}`}
                   >
                     Buy {plan.name}
-                  </a>
+                  </button>
                 </article>
               </Reveal>
             ))}
@@ -296,6 +289,7 @@ export default function Home({ onNavigate }) {
           </Reveal>
         </div>
       </section>
+      {orderPlan && <OrderModal plan={orderPlan} onClose={() => setOrderPlan(null)} />}
     </main>
   );
 }
