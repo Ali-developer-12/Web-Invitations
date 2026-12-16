@@ -93,7 +93,20 @@ const EVENT_LINES = {
 function defaultDate() {
   const d = new Date();
   d.setDate(d.getDate() + 90);
-  return d.toISOString().slice(0, 10);
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+const STORAGE_KEY = 'bytellia-builder-v1';
+
+function loadSavedForm() {
+  try {
+    const saved = JSON.parse(window.localStorage.getItem(STORAGE_KEY));
+    if (saved && typeof saved === 'object') return { ...INITIAL, ...saved };
+  } catch {
+    // Private mode / blocked storage: fall back to defaults.
+  }
+  return INITIAL;
 }
 
 const INITIAL = {
@@ -160,11 +173,21 @@ function Watermark() {
 }
 
 export default function Builder({ onNavigate }) {
-  const [form, setForm] = useState(INITIAL);
+  const [form, setForm] = useState(loadSavedForm);
   const [opened, setOpened] = useState(false);
   const [mobileView, setMobileView] = useState('edit');
   const [errors, setErrors] = useState({});
   const [touched, setTouched] = useState({});
+
+  // Remember the visitor's details on this device so a reload or an
+  // accidental back-tap never loses their work. Nothing leaves the browser.
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(form));
+    } catch {
+      // Storage unavailable: the builder still works without persistence.
+    }
+  }, [form]);
 
   const theme = THEMES.find((t) => t.id === form.themeId) ?? THEMES[0];
   const font = FONT_STYLES.find((f) => f.id === form.fontId) ?? FONT_STYLES[0];
@@ -192,7 +215,10 @@ export default function Builder({ onNavigate }) {
     setTouched({ names: true, date: true, venue: true });
     if (Object.keys(next).length > 0) {
       setMobileView('edit');
-      document.getElementById(`builder-${Object.keys(next)[0]}`)?.focus();
+      // Wait for the edit form to become visible before focusing.
+      requestAnimationFrame(() => {
+        document.getElementById(`builder-${Object.keys(next)[0]}`)?.focus();
+      });
       return;
     }
     const lines = [
@@ -212,6 +238,11 @@ export default function Builder({ onNavigate }) {
   };
 
   const reset = () => {
+    try {
+      window.localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Ignore: reset below still restores defaults.
+    }
     setForm({ ...INITIAL, date: defaultDate() });
     setOpened(false);
     setErrors({});
