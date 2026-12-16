@@ -79,7 +79,7 @@ export const PRICING_PLANS = [
     id: 'premium',
     name: 'Premium',
     price: 59,
-    tagline: 'Our most loved package for weddings and parties.',
+    tagline: 'The complete package for weddings and parties.',
     features: [
       'Everything in Essential',
       'RSVP form with guest tracking',
@@ -122,7 +122,7 @@ export const FAQS = [
   },
   {
     q: 'How do I order?',
-    a: 'Tap a Buy button and you will come straight to our WhatsApp with the plan details filled in. Send us your event details and we start right away.',
+    a: 'Tap a Buy button, fill in a few details, and you will land on our WhatsApp with everything already written. Send us your event details and we start right away.',
   },
   {
     q: 'Can I change details after it is made?',
