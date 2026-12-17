@@ -60,8 +60,8 @@ export default function Templates() {
     <main>
       <section className="page-hero">
         <div className="container">
-          <span className="eyebrow" style={{ color: 'var(--cyan)' }}>Template gallery</span>
-          <h1>Find a style that feels like your celebration</h1>
+          <span className="eyebrow">Template gallery</span>
+          <h1>Find a style that feels like <em>your celebration</em></h1>
           <p>
             Browse by occasion or search by mood. Every design becomes your own
             animated link — with your names, photos, venue, countdown and RSVP.
@@ -130,9 +130,11 @@ export default function Templates() {
                     style={{ animationDelay: `${Math.min(index, 8) * 45}ms` }}
                   >
                     <div className={`template-art ${tpl.art}`} aria-hidden="true">
-                      <span className="template-art-icon">{tpl.icon}</span>
-                      <span>{tpl.line}</span>
-                      <small>{tpl.style}</small>
+                      <div className="template-art-inner">
+                        <span className="template-art-icon">{tpl.icon}</span>
+                        <span>{tpl.line}</span>
+                        <small>{tpl.style}</small>
+                      </div>
                     </div>
                     <div className="template-body">
                       <span className="tag">{tpl.categoryName}</span>
