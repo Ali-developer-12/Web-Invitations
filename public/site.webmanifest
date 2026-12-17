@@ -1,6 +1,6 @@
 {
-  "name": "Bytellia Invitations",
-  "short_name": "Bytellia",
+  "name": "Web Invitations",
+  "short_name": "Web Invitations",
   "description": "Animated digital invitations for weddings, birthdays and parties.",
   "start_url": "/",
   "display": "standalone",
