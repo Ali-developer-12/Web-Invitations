@@ -97,7 +97,7 @@ function defaultDate() {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
 
-const STORAGE_KEY = 'bytellia-builder-v1';
+const STORAGE_KEY = 'web-invitations-builder-v1';
 
 function loadSavedForm() {
   try {
@@ -166,7 +166,7 @@ function Watermark() {
   return (
     <div className="watermark" aria-hidden="true">
       {Array.from({ length: 12 }).map((_, i) => (
-        <span key={i}>SAMPLE • BYTELLIA</span>
+        <span key={i}>SAMPLE • WEB INVITATIONS</span>
       ))}
     </div>
   );
@@ -222,7 +222,7 @@ export default function Builder({ onNavigate }) {
       return;
     }
     const lines = [
-      'Hello Bytellia Invitations! I built a sample preview and would like to order this invitation.',
+      'Hello Web Invitations! I built a sample preview and would like to order this invitation.',
       '',
       `Occasion: ${form.eventType}`,
       `Names / host: ${form.names.trim()}`,
@@ -338,6 +338,7 @@ export default function Builder({ onNavigate }) {
                   <input
                     id="builder-date"
                     type="date"
+                    min={new Date().toISOString().slice(0, 10)}
                     value={form.date}
                     onChange={set('date')}
                     onBlur={blur('date')}
