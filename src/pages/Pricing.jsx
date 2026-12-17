@@ -19,16 +19,16 @@ export default function Pricing({ onNavigate }) {
     <main>
       <section className="page-hero">
         <div className="container">
-          <span className="eyebrow" style={{ color: 'var(--cyan)' }}>Simple, honest pricing</span>
-          <h1>Priced per invitation, not per guest</h1>
+          <span className="eyebrow" >Simple, honest pricing</span>
+          <h1>Priced per invitation, <em>not per guest</em></h1>
           <p>
             Invite 20 people or 500 — the price stays the same. One payment,
             one beautiful link, and no printing or postage costs.
           </p>
           <div className="hero-proof" aria-label="Pricing benefits">
-            <span>✓ Free preview first</span>
-            <span>✓ No per-guest fees</span>
-            <span>✓ Ready in 2–3 days</span>
+            <span>Free preview first</span>
+            <span>No per-guest fees</span>
+            <span>Ready in 2–3 days</span>
           </div>
         </div>
       </section>

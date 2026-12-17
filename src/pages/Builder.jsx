@@ -253,17 +253,17 @@ export default function Builder({ onNavigate }) {
     <main>
       <section className="page-hero">
         <div className="container">
-          <span className="eyebrow" style={{ color: 'var(--cyan)' }}>Free sample preview</span>
-          <h1>Create your invitation preview</h1>
+          <span className="eyebrow">Free sample preview</span>
+          <h1>Create your invitation <em>preview</em></h1>
           <p>
             Type your details and watch your animated invitation come to life.
             Tap the envelope to open it, just like your guests will. Order on
             WhatsApp when you love it — the watermark comes off.
           </p>
           <div className="hero-proof" aria-label="Builder benefits">
-            <span>✓ Instant live preview</span>
-            <span>✓ No sign-up</span>
-            <span>✓ Pay only when happy</span>
+            <span>Instant live preview</span>
+            <span>No sign-up</span>
+            <span>Pay only when happy</span>
           </div>
         </div>
       </section>

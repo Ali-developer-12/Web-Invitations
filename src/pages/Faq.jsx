@@ -40,16 +40,16 @@ export default function Faq({ onNavigate }) {
     <main>
       <section className="page-hero">
         <div className="container">
-          <span className="eyebrow" style={{ color: 'var(--cyan)' }}>Questions, answered</span>
-          <h1>Everything you might ask, before you ask</h1>
+          <span className="eyebrow">Questions, answered</span>
+          <h1>Everything you might ask, <em>before you ask</em></h1>
           <p>
             Ordering, previews, payment, RSVP and changes — honest answers in
             plain words. Still unsure? A real person replies on WhatsApp.
           </p>
           <div className="hero-proof" aria-label="Good to know">
-            <span>✓ Preview before you pay</span>
-            <span>✓ One link for every guest</span>
-            <span>✓ Fixes on the same link</span>
+            <span>Preview before you pay</span>
+            <span>One link for every guest</span>
+            <span>Fixes on the same link</span>
           </div>
         </div>
       </section>
@@ -111,7 +111,7 @@ export default function Faq({ onNavigate }) {
                 const buttonId = `faq-button-${i}`;
                 const isOpen = openKey === item.q;
                 return (
-                  <div className="faq-item template-enter" key={item.q} style={{ animationDelay: `${Math.min(i, 8) * 40}ms` }}>
+                  <div className={`faq-item template-enter${isOpen ? ' open' : ''}`} key={item.q} style={{ animationDelay: `${Math.min(i, 8) * 40}ms` }}>
                     <h2 className="faq-heading">
                       <button
                         type="button"
@@ -125,14 +125,14 @@ export default function Faq({ onNavigate }) {
                           <span className="faq-cat">{categoryLabel(item.category)}</span>
                           {item.q}
                         </span>
-                        <span className="faq-toggle" aria-hidden="true">{isOpen ? '−' : '+'}</span>
+                        <span className="faq-toggle" aria-hidden="true">+</span>
                       </button>
                     </h2>
-                    {isOpen && (
-                      <p className="faq-a" id={panelId} role="region" aria-labelledby={buttonId}>
-                        {item.a}
-                      </p>
-                    )}
+                    <div className="faq-panel" id={panelId} role="region" aria-labelledby={buttonId} aria-hidden={!isOpen}>
+                      <div className="faq-panel-inner">
+                        <p className="faq-a">{item.a}</p>
+                      </div>
+                    </div>
                   </div>
                 );
               })}
