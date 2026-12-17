@@ -16,45 +16,45 @@ const NotFound = lazy(() => import('./pages/NotFound.jsx'));
 
 const PAGE_META = {
   home: {
-    title: 'Bytellia Invitations — Animated Digital Invitations',
+    title: 'Web Invitations — Animated Digital Invitations',
     description:
       'Beautiful animated digital invitations for weddings, birthdays, baby showers, Christmas, New Year and corporate events. One shareable link, RSVP tracking, ready in days.',
   },
   templates: {
-    title: 'Templates — Bytellia Invitations',
+    title: 'Templates — Web Invitations',
     description:
       'Browse animated invitation styles for weddings, birthdays, Christmas, New Year, baby showers and corporate events. Order any style on WhatsApp.',
   },
   builder: {
-    title: 'Create Your Preview — Bytellia Invitations',
+    title: 'Create Your Preview — Web Invitations',
     description:
       'Build a free sample preview of your animated invitation with your names, date and venue. Tap the envelope to open it, then order on WhatsApp.',
   },
   pricing: {
-    title: 'Pricing — Bytellia Invitations',
+    title: 'Pricing — Web Invitations',
     description:
       'Simple per-invitation pricing from $29. Invite 20 guests or 500 for the same price, with a free preview before you pay.',
   },
   'how-it-works': {
-    title: 'How It Works — Bytellia Invitations',
+    title: 'How It Works — Web Invitations',
     description:
       'Pick a design, share your details on WhatsApp, approve your preview, then send one link to every guest and watch RSVPs arrive.',
   },
   faq: {
-    title: 'FAQ — Bytellia Invitations',
+    title: 'FAQ — Web Invitations',
     description:
       'Answers about ordering, free previews, payment, RSVP, guest links and making changes to your animated invitation.',
   },
   privacy: {
-    title: 'Privacy Policy — Bytellia Invitations',
-    description: 'How Bytellia Invitations handles your details and your guests’ RSVP replies.',
+    title: 'Privacy Policy — Web Invitations',
+    description: 'How Web Invitations handles your details and your guests’ RSVP replies.',
   },
   terms: {
-    title: 'Terms of Service — Bytellia Invitations',
-    description: 'Plain-English terms for ordering an animated invitation from Bytellia Invitations.',
+    title: 'Terms of Service — Web Invitations',
+    description: 'Plain-English terms for ordering an animated invitation from Web Invitations.',
   },
   'not-found': {
-    title: 'Page Not Found — Bytellia Invitations',
+    title: 'Page Not Found — Web Invitations',
     description: 'This page could not be found. Browse templates, pricing and the free preview builder.',
   },
 };
@@ -158,7 +158,7 @@ export default function App() {
           <a className="btn btn-gold" href="#/builder">Free preview</a>
           <a
             className="btn btn-primary"
-            href={whatsappLink('Hello Bytellia Invitations! I would like an animated invitation for my event.')}
+            href={whatsappLink('Hello Web Invitations! I would like an animated invitation for my event.')}
             target="_blank"
             rel="noreferrer"
           >
