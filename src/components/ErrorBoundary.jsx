@@ -14,7 +14,7 @@ export default class ErrorBoundary extends Component {
 
   componentDidCatch(error) {
     // Keep a console trail for debugging; visitors see the friendly panel.
-    console.error('Bytellia Invitations error:', error);
+    console.error('Web Invitations error:', error);
   }
 
   render() {
