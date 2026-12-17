@@ -245,7 +245,7 @@ export default function HowItWorks({ onNavigate }) {
             {/* TODO: WHATSAPP_NUMBER in src/data/site.js is a placeholder — replace with the real number. */}
             <a
               className="btn btn-gold"
-              href={whatsappLink('Hello Bytellia Invitations! I would like to start my animated invitation. My event details are: ')}
+              href={whatsappLink('Hello Web Invitations! I would like to start my animated invitation. My event details are: ')}
               target="_blank"
               rel="noreferrer"
             >

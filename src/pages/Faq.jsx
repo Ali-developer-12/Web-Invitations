@@ -156,7 +156,7 @@ export default function Faq({ onNavigate }) {
                 {/* TODO: WHATSAPP_NUMBER in src/data/site.js is a placeholder — replace with the real number. */}
                 <a
                   className="btn btn-primary"
-                  href={whatsappLink('Hello Bytellia Invitations! I have a question about an invitation.')}
+                  href={whatsappLink('Hello Web Invitations! I have a question about an invitation.')}
                   target="_blank"
                   rel="noreferrer"
                 >

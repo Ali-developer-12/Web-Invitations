@@ -60,7 +60,7 @@ export default function Pricing({ onNavigate }) {
             </div>
             <a
               className="btn btn-gold"
-              href={whatsappLink('Hello Bytellia Invitations! I would like to see a free invitation preview. My event details are: ')}
+              href={whatsappLink('Hello Web Invitations! I would like to see a free invitation preview. My event details are: ')}
               target="_blank"
               rel="noreferrer"
             >

@@ -1,4 +1,4 @@
-// Central site data for Bytellia Invitations.
+// Central site data for Web Invitations.
 // TODO: Replace with the real business WhatsApp number (country code + number, digits only).
 export const WHATSAPP_NUMBER = '923000000000';
 

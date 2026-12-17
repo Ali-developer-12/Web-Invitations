@@ -22,20 +22,20 @@ export const ADD_ONS = [
     icon: '🗓️',
     name: 'Extra function',
     description: 'Add another event — Mehndi, reception, after-party or a second venue — to the same link.',
-    price: '+$15 TODO',
+    price: '+$15',
   },
   {
     id: 'custom-design',
     icon: '🎨',
     name: 'Custom design',
     description: 'A one-of-one design built around your colours, theme, outfit or venue.',
-    price: '+$39 TODO',
+    price: '+$39',
   },
   {
     id: 'rush-delivery',
     icon: '⚡',
     name: 'Rush delivery',
     description: 'Need it fast? Priority design and delivery for last-minute celebrations.',
-    price: '+$19 TODO',
+    price: '+$19',
   },
 ];
