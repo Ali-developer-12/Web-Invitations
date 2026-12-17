@@ -13,11 +13,12 @@ function categoryFromHash() {
 export default function Templates() {
   const [filter, setFilter] = useState(categoryFromHash);
   const [query, setQuery] = useState('');
+  const [sort, setSort] = useState('picks');
   const tabRefs = useRef([]);
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return TEMPLATES.filter((tpl) => {
+    const list = TEMPLATES.filter((tpl) => {
       const inCategory = filter === 'all' || tpl.category === filter;
       const inSearch =
         !q ||
@@ -26,7 +27,10 @@ export default function Templates() {
         tpl.categoryName.toLowerCase().includes(q);
       return inCategory && inSearch;
     });
-  }, [filter, query]);
+    if (sort === 'name') return [...list].sort((a, b) => a.name.localeCompare(b.name));
+    if (sort === 'category') return [...list].sort((a, b) => a.categoryName.localeCompare(b.categoryName));
+    return list;
+  }, [filter, query, sort]);
 
   // Footer occasion links (/#/templates?category=wedding) land pre-filtered,
   // and changing the filter updates the shareable URL without a page jump.
@@ -108,6 +112,14 @@ export default function Templates() {
                 </button>
               )}
             </label>
+            <label className="sort-box">
+              Sort
+              <select value={sort} onChange={(event) => setSort(event.target.value)} aria-label="Sort templates">
+                <option value="picks">Our picks first</option>
+                <option value="name">Name A–Z</option>
+                <option value="category">By occasion</option>
+              </select>
+            </label>
           </div>
 
           <p className="result-count" aria-live="polite">
@@ -138,6 +150,7 @@ export default function Templates() {
                     </div>
                     <div className="template-body">
                       <span className="tag">{tpl.categoryName}</span>
+                      <p className="template-badge">From $29 · Ready in 2–3 days</p>
                       <h2>{tpl.name}</h2>
                       <p>{tpl.description}</p>
                       <p className="demo-note">
@@ -147,7 +160,7 @@ export default function Templates() {
                       <a
                         className="btn btn-primary template-order"
                         href={whatsappLink(
-                          `Hello Web Invitations! I like the ${tpl.name} ${tpl.categoryName.toLowerCase()} invitation style. Please help me order this style. My event details are: `,
+                          `Hello Bytellia Invitations! I like the ${tpl.name} ${tpl.categoryName.toLowerCase()} invitation style. Please help me order this style. My event details are: `,
                         )}
                         target="_blank"
                         rel="noreferrer"
@@ -174,7 +187,7 @@ export default function Templates() {
                   </button>
                   <a
                     className="btn btn-primary"
-                    href={whatsappLink('Hello Web Invitations! I am looking for a custom invitation style. My event is: ')}
+                    href={whatsappLink('Hello Bytellia Invitations! I am looking for a custom invitation style. My event is: ')}
                     target="_blank"
                     rel="noreferrer"
                   >
@@ -189,7 +202,7 @@ export default function Templates() {
             <strong>Can’t see your exact idea?</strong>
             <span>Send us your colours, theme or inspiration on WhatsApp and we’ll design around it.</span>
             <a
-              href={whatsappLink('Hello Web Invitations! I have an invitation design idea I would like to discuss.')}
+              href={whatsappLink('Hello Bytellia Invitations! I have an invitation design idea I would like to discuss.')}
               target="_blank"
               rel="noreferrer"
             >

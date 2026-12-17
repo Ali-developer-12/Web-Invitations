@@ -1,11 +1,11 @@
 {
-  "name": "Web Invitations",
-  "short_name": "Web Invitations",
+  "name": "Bytellia Invitations",
+  "short_name": "Bytellia",
   "description": "Animated digital invitations for weddings, birthdays and parties.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0B1226",
-  "theme_color": "#0B1226",
+  "background_color": "#0d0c0a",
+  "theme_color": "#0d0c0a",
   "icons": [
     { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ]
