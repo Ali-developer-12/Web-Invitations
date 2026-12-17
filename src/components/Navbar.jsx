@@ -1,8 +1,17 @@
 import { useEffect, useState } from 'react';
 import { NAV_LINKS, whatsappLink } from '../data/site.js';
+import LogoMark from './LogoMark.jsx';
 
 export default function Navbar({ page }) {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -12,7 +21,7 @@ export default function Navbar({ page }) {
   }, [open]);
 
   return (
-    <header className="navbar">
+    <header className={`navbar${scrolled ? ' scrolled' : ''}`}>
       <div className="container navbar-inner">
         <a
           className="logo"
@@ -20,9 +29,9 @@ export default function Navbar({ page }) {
           onClick={() => setOpen(false)}
           aria-label="Bytellia Invitations — go to home page"
         >
-          <span className="logo-mark" aria-hidden="true">✉️</span>
-          <span>
-            bytellia
+          <LogoMark />
+          <span className="logo-word">
+            bytellia<span className="dot">.</span>
             <small>Invitations</small>
           </span>
         </a>
