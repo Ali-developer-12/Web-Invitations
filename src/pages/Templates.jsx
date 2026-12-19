@@ -153,9 +153,21 @@ export default function Templates() {
                       <p className="template-badge">From $29 · Ready in 2–3 days</p>
                       <h2>{tpl.name}</h2>
                       <p>{tpl.description}</p>
-                      <p className="demo-note">
-                        Live demo arriving soon — order this style and we will build it around your event.
-                      </p>
+                      {tpl.demo ? (
+                        <a
+                          className="btn btn-ghost template-preview"
+                          href={tpl.demo}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={`Preview the ${tpl.name} ${tpl.categoryName} template`}
+                        >
+                          Preview template ↗
+                        </a>
+                      ) : (
+                        <p className="demo-note">
+                          Live demo arriving soon — order this style and we will build it around your event.
+                        </p>
+                      )}
                       {/* TODO: WHATSAPP_NUMBER in src/data/site.js is a placeholder — replace with the real number. */}
                       <a
                         className="btn btn-primary template-order"
