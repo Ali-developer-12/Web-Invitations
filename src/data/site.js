@@ -1,4 +1,6 @@
-// Central site data for Web Invitations.
+// Central site data for ADM Invitations.
+export const SITE_NAME = 'ADM Invitations';
+
 // TODO: Replace with the real business WhatsApp number (country code + number, digits only).
 export const WHATSAPP_NUMBER = '923000000000';
 
@@ -121,6 +123,7 @@ export const FAQS = [
     a: 'Yes. Premium and Luxury plans include an RSVP form, and you can see who is coming in one simple list.',
   },
   {
+    id: 'how-to-order',
     q: 'How do I order?',
     a: 'Tap a Buy button, fill in a few details, and you will land on our WhatsApp with everything already written. Send us your event details and we start right away.',
   },
