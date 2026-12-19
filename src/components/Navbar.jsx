@@ -27,11 +27,11 @@ export default function Navbar({ page }) {
           className="logo"
           href="#/"
           onClick={() => setOpen(false)}
-          aria-label="Web Invitations — go to home page"
+          aria-label="ADM Invitations — go to home page"
         >
           <LogoMark />
           <span className="logo-word">
-            Web<span className="dot"> </span>Invitations
+            ADM<span className="dot"> </span>Invitations
           </span>
         </a>
 
@@ -61,7 +61,7 @@ export default function Navbar({ page }) {
           {/* TODO: WHATSAPP_NUMBER in src/data/site.js is a placeholder — replace with the real number. */}
           <a
             className="btn btn-gold nav-cta"
-            href={whatsappLink('Hello Web Invitations! I would like an animated invitation for my event.')}
+            href={whatsappLink('Hello ADM Invitations! I would like an animated invitation for my event.')}
             target="_blank"
             rel="noreferrer"
           >
