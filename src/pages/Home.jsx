@@ -153,7 +153,7 @@ export default function Home({ onNavigate }) {
       </section>
 
       {/* Trust stats — TODO (team): replace with real numbers as orders come in. */}
-      <section className="stats" aria-label="Bytellia Invitations in numbers">
+      <section className="stats" aria-label="ADM Invitations in numbers">
         <div className="container stats-grid">
           <div><strong>2–3 <em>days</em></strong><span>typical delivery</span></div>
           <div><strong>1 <em>link</em></strong><span>for every guest</span></div>
@@ -302,7 +302,7 @@ export default function Home({ onNavigate }) {
               </button>
               <a
                 className="btn btn-ghost-light"
-                href={whatsappLink('Hello Bytellia Invitations! I would like an animated invitation for my event.')}
+                href={whatsappLink('Hello ADM Invitations! I would like an animated invitation for my event.')}
                 target="_blank"
                 rel="noreferrer"
               >

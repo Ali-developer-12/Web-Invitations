@@ -172,7 +172,7 @@ export default function Templates() {
                       <a
                         className="btn btn-primary template-order"
                         href={whatsappLink(
-                          `Hello Bytellia Invitations! I like the ${tpl.name} ${tpl.categoryName.toLowerCase()} invitation style. Please help me order this style. My event details are: `,
+                          `Hello ADM Invitations! I like the ${tpl.name} ${tpl.categoryName.toLowerCase()} invitation style. Please help me order this style. My event details are: `,
                         )}
                         target="_blank"
                         rel="noreferrer"
@@ -199,7 +199,7 @@ export default function Templates() {
                   </button>
                   <a
                     className="btn btn-primary"
-                    href={whatsappLink('Hello Bytellia Invitations! I am looking for a custom invitation style. My event is: ')}
+                    href={whatsappLink('Hello ADM Invitations! I am looking for a custom invitation style. My event is: ')}
                     target="_blank"
                     rel="noreferrer"
                   >
@@ -214,7 +214,7 @@ export default function Templates() {
             <strong>Can’t see your exact idea?</strong>
             <span>Send us your colours, theme or inspiration on WhatsApp and we’ll design around it.</span>
             <a
-              href={whatsappLink('Hello Bytellia Invitations! I have an invitation design idea I would like to discuss.')}
+              href={whatsappLink('Hello ADM Invitations! I have an invitation design idea I would like to discuss.')}
               target="_blank"
               rel="noreferrer"
             >
