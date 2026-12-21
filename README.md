@@ -1,4 +1,4 @@
-# Bytellia Invitations
+# ADM Invitations
 
 Professional animated digital invitations for weddings, birthdays, baby showers,
 Christmas, New Year, parties and corporate events. Target market: UK, USA and

@@ -153,14 +153,26 @@ export default function Templates() {
                       <p className="template-badge">From $29 · Ready in 2–3 days</p>
                       <h2>{tpl.name}</h2>
                       <p>{tpl.description}</p>
-                      <p className="demo-note">
-                        Live demo arriving soon — order this style and we will build it around your event.
-                      </p>
+                      {tpl.demo ? (
+                        <a
+                          className="btn btn-ghost template-preview"
+                          href={tpl.demo}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={`Preview the ${tpl.name} ${tpl.categoryName} template`}
+                        >
+                          Preview template ↗
+                        </a>
+                      ) : (
+                        <p className="demo-note">
+                          Live demo arriving soon — order this style and we will build it around your event.
+                        </p>
+                      )}
                       {/* TODO: WHATSAPP_NUMBER in src/data/site.js is a placeholder — replace with the real number. */}
                       <a
                         className="btn btn-primary template-order"
                         href={whatsappLink(
-                          `Hello Bytellia Invitations! I like the ${tpl.name} ${tpl.categoryName.toLowerCase()} invitation style. Please help me order this style. My event details are: `,
+                          `Hello ADM Invitations! I like the ${tpl.name} ${tpl.categoryName.toLowerCase()} invitation style. Please help me order this style. My event details are: `,
                         )}
                         target="_blank"
                         rel="noreferrer"
@@ -187,7 +199,7 @@ export default function Templates() {
                   </button>
                   <a
                     className="btn btn-primary"
-                    href={whatsappLink('Hello Bytellia Invitations! I am looking for a custom invitation style. My event is: ')}
+                    href={whatsappLink('Hello ADM Invitations! I am looking for a custom invitation style. My event is: ')}
                     target="_blank"
                     rel="noreferrer"
                   >
@@ -202,7 +214,7 @@ export default function Templates() {
             <strong>Can’t see your exact idea?</strong>
             <span>Send us your colours, theme or inspiration on WhatsApp and we’ll design around it.</span>
             <a
-              href={whatsappLink('Hello Bytellia Invitations! I have an invitation design idea I would like to discuss.')}
+              href={whatsappLink('Hello ADM Invitations! I have an invitation design idea I would like to discuss.')}
               target="_blank"
               rel="noreferrer"
             >
