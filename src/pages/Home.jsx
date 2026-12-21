@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import Reveal from '../components/Reveal.jsx';
 import OrderModal from '../components/OrderModal.jsx';
 import PlanCard from '../components/PlanCard.jsx';
@@ -51,60 +51,38 @@ const STEPS = [
   },
 ];
 
-function HeroCard() {
-  const tiltRef = useRef(null);
-
-  // Gentle 3D tilt following the mouse (desktop only, transform-only).
-  const onMove = (event) => {
-    const el = tiltRef.current;
-    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const rect = event.currentTarget.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / rect.width - 0.5;
-    const y = (event.clientY - rect.top) / rect.height - 0.5;
-    el.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 8}deg)`;
-  };
-  const onLeave = () => {
-    if (tiltRef.current) tiltRef.current.style.transform = '';
-  };
-
+function HeroCard({ onNavigate }) {
+  const [opened, setOpened] = useState(false);
+  const days = Math.max(0, Math.ceil((new Date('2027-09-12T16:00:00') - Date.now()) / 86400000));
   return (
-    <div className="invite-stage" aria-hidden="true" onMouseMove={onMove} onMouseLeave={onLeave}>
-      <div className="invite-glow" />
-      <span className="sparkle" style={{ top: '5%', left: '10%', fontSize: '1.4rem' }}>✦</span>
-      <span className="sparkle" style={{ top: '14%', right: '6%', fontSize: '1rem', animationDelay: '0.7s' }}>✦</span>
-      <span className="sparkle" style={{ bottom: '16%', left: '4%', fontSize: '0.9rem', animationDelay: '1.3s' }}>✦</span>
-      <span className="sparkle" style={{ bottom: '26%', right: '10%', fontSize: '1.25rem', animationDelay: '0.4s' }}>✦</span>
-      <div className="invite-tilt" ref={tiltRef}>
-        <div className="fan-card fan-left">
-          <div>
-            Ring in the
-            <br />
-            New Year
-            <small>Midnight Gala</small>
-          </div>
-        </div>
-        <div className="fan-card fan-right">
-          <div>
-            A little one
-            <br />
-            is coming
-            <small>Baby Shower</small>
-          </div>
-        </div>
-        <div className="invite-card">
-          <div className="monogram">A·J</div>
-          <p className="together">Together with their families</p>
-          <p className="names">
-            Amelia <span className="amp">&amp;</span> James
-          </p>
-          <p className="date">Saturday · 12 September 2027</p>
-          <p className="venue">The Rosewood Manor, London</p>
-          <div className="countdown">
-            <span>128<small>Days</small></span>
-            <span>07<small>Hours</small></span>
-            <span>42<small>Mins</small></span>
-          </div>
-          <div className="envelope-flap" />
+    <div className="hero-phone-wrap">
+      <div className="invite-glow" aria-hidden="true" />
+      <span className="sparkle" style={{ top: '5%', left: '10%', fontSize: '1.4rem' }} aria-hidden="true">✦</span>
+      <span className="sparkle" style={{ top: '14%', right: '6%', fontSize: '1rem', animationDelay: '0.7s' }} aria-hidden="true">✦</span>
+      <span className="sparkle" style={{ bottom: '16%', left: '4%', fontSize: '0.9rem', animationDelay: '1.3s' }} aria-hidden="true">✦</span>
+      <div className="hero-phone">
+        <div className="hero-invite">
+          {!opened ? (
+            <div>
+              <p className="for">For our favourite people</p>
+              <p className="names">Amelia <span className="amp">&amp;</span> James</p>
+              <button type="button" className="seal" onClick={() => setOpened(true)} aria-label="Break the seal and open the sample invitation">B</button>
+              <p className="tap-hint">Tap to break the seal</p>
+            </div>
+          ) : (
+            <div className="hero-opened">
+              <p className="for">Together with their families</p>
+              <p className="names">Amelia <span className="amp">&amp;</span> James</p>
+              <p className="date">Saturday · 12 September 2027</p>
+              <p className="venue">The Rosewood Manor, London</p>
+              <div className="countdown" aria-label={`${days} days to go`}>
+                <span>{days}<small>Days</small></span>
+                <span>4<small>PM start</small></span>
+                <span>1<small>Link</small></span>
+              </div>
+              <button type="button" className="rsvp-btn" onClick={() => onNavigate('builder')}>Create yours free</button>
+            </div>
+          )}
         </div>
       </div>
     </div>
@@ -159,7 +137,7 @@ export default function Home({ onNavigate }) {
               <span>One link for every guest</span>
             </p>
           </div>
-          <HeroCard />
+          <HeroCard onNavigate={onNavigate} />
         </div>
         <div className="marquee" aria-hidden="true">
           <div className="marquee-track">
@@ -175,7 +153,7 @@ export default function Home({ onNavigate }) {
       </section>
 
       {/* Trust stats — TODO (team): replace with real numbers as orders come in. */}
-      <section className="stats" aria-label="Web Invitations in numbers">
+      <section className="stats" aria-label="Bytellia Invitations in numbers">
         <div className="container stats-grid">
           <div><strong>2–3 <em>days</em></strong><span>typical delivery</span></div>
           <div><strong>1 <em>link</em></strong><span>for every guest</span></div>
@@ -324,7 +302,7 @@ export default function Home({ onNavigate }) {
               </button>
               <a
                 className="btn btn-ghost-light"
-                href={whatsappLink('Hello Web Invitations! I would like an animated invitation for my event.')}
+                href={whatsappLink('Hello Bytellia Invitations! I would like an animated invitation for my event.')}
                 target="_blank"
                 rel="noreferrer"
               >
