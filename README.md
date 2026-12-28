@@ -91,3 +91,4 @@ split for caching. All text/background colour pairs pass WCAG AA contrast.
   `src/theme-luxury.css`, imported after `src/index.css` in `src/main.jsx`.
   Hero is a phone with a live tappable sample invitation; template gallery
   has sort + price badge. Build verified with `npm run build`.
+today we start to make build in repo and make deployment 
