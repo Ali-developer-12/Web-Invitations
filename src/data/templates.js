@@ -21,10 +21,10 @@ export const TEMPLATES = [
   template('old-money-green', 'christmas', 'Christmas', '🕯️', 'Old Money Green', 'Classic · green · luxury', 'You are warmly invited', 'art-christmas', 'Forest-green envelope with ribbon, cream lace cards and a vinyl music player.', '/templates/christmas/02-old-money-green.html'),
   template('tartan-watercolor', 'christmas', 'Christmas', '🎁', 'Tartan Watercolor', 'Tartan · snowy · watercolor', 'The Christmas party', '', 'Snowy tartan styling with tilted tag cards for a cosy Christmas dinner.', '/templates/christmas/03-tartan-watercolor.html'),
 
-  // New Year — placeholders, templates coming soon
-  template('midnight-gala', 'new-year', 'New Year', '✨', 'Midnight Gala', 'Sparkling · black tie · countdown', 'Ring in the New Year', '', 'A glamorous New Year invitation with a live countdown to midnight.'),
-  template('golden-countdown', 'new-year', 'New Year', '🥂', 'Golden Countdown', 'Gold · glamorous · party', 'Countdown to midnight', 'art-gold', 'Gold sparkle and party details for an unforgettable New Year night.'),
-  template('fresh-start', 'new-year', 'New Year', '🎆', 'Fresh Start', 'Bright · modern · fireworks', 'Hello, New Year', 'art-cyan', 'A bright, modern design for New Year gatherings with friends and family.'),
+  // New Year — real templates
+  template('midnight-gold', 'new-year', 'New Year', '✨', 'Midnight Gold', 'Black tie · navy · champagne gold', 'Ring in the New Year', 'art-gold', 'A VIP New Year invitation with gold-foil 2027, fireworks, live countdown, music and RSVP.', '/templates/new-year/midnight-gold.html'),
+  template('champagne-blush', 'new-year', 'New Year', '🥂', 'Champagne Blush', 'Elegant · blush · rose gold', 'A sparkling celebration', 'art-garden', 'A soft, elegant New Year invitation with script headings, drifting petals, countdown, music and RSVP.', '/templates/new-year/champagne-blush.html'),
+  template('emerald-fireworks', 'new-year', 'New Year', '🎆', 'Emerald Fireworks', 'Art deco · emerald · gold', 'Hello, 2027', 'art-garden', 'A festive emerald New Year invitation with deco arch frames, fireworks, countdown, music and RSVP.', '/templates/new-year/emerald-fireworks.html'),
 
   // Baby Shower — placeholders, templates coming soon
   template('little-cloud', 'baby-shower', 'Baby Shower', '☁️', 'Little Cloud', 'Soft · pastel · sweet', 'A little one is coming', 'art-cyan', 'A gentle pastel invitation to welcome the newest family member.'),
