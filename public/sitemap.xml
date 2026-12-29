@@ -2,12 +2,12 @@
 <!-- TODO (team): update the domain if the site launches somewhere else.
      Hash routes are listed so search engines can discover every page. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://invitations.bytellia.com/</loc></url>
-  <url><loc>https://invitations.bytellia.com/#/templates</loc></url>
-  <url><loc>https://invitations.bytellia.com/#/builder</loc></url>
-  <url><loc>https://invitations.bytellia.com/#/pricing</loc></url>
-  <url><loc>https://invitations.bytellia.com/#/how-it-works</loc></url>
-  <url><loc>https://invitations.bytellia.com/#/faq</loc></url>
-  <url><loc>https://invitations.bytellia.com/#/privacy</loc></url>
-  <url><loc>https://invitations.bytellia.com/#/terms</loc></url>
+  <url><loc>https://webinvitations.example/</loc></url>
+  <url><loc>https://webinvitations.example/#/templates</loc></url>
+  <url><loc>https://webinvitations.example/#/builder</loc></url>
+  <url><loc>https://webinvitations.example/#/pricing</loc></url>
+  <url><loc>https://webinvitations.example/#/how-it-works</loc></url>
+  <url><loc>https://webinvitations.example/#/faq</loc></url>
+  <url><loc>https://webinvitations.example/#/privacy</loc></url>
+  <url><loc>https://webinvitations.example/#/terms</loc></url>
 </urlset>

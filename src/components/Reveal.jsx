@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 
 // Scroll-reveal wrapper: fades/slides content in when it enters the viewport.
-export default function Reveal({ children, className = '', as: Tag = 'div' }) {
+export default function Reveal({ children, className = '', as: Tag = 'div', variant = 'up', delay = 0 }) {
   const ref = useRef(null);
 
   useEffect(() => {
@@ -29,8 +29,13 @@ export default function Reveal({ children, className = '', as: Tag = 'div' }) {
     return () => observer.disconnect();
   }, []);
 
+  const variantClass = variant === 'up' ? '' : ` reveal-${variant}`;
   return (
-    <Tag ref={ref} className={`reveal ${className}`.trim()}>
+    <Tag
+      ref={ref}
+      className={`reveal${variantClass} ${className}`.trim()}
+      style={delay ? { transitionDelay: `${delay}ms` } : undefined}
+    >
       {children}
     </Tag>
   );

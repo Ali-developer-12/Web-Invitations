@@ -13,11 +13,12 @@ function categoryFromHash() {
 export default function Templates() {
   const [filter, setFilter] = useState(categoryFromHash);
   const [query, setQuery] = useState('');
+  const [sort, setSort] = useState('picks');
   const tabRefs = useRef([]);
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return TEMPLATES.filter((tpl) => {
+    const list = TEMPLATES.filter((tpl) => {
       const inCategory = filter === 'all' || tpl.category === filter;
       const inSearch =
         !q ||
@@ -26,7 +27,10 @@ export default function Templates() {
         tpl.categoryName.toLowerCase().includes(q);
       return inCategory && inSearch;
     });
-  }, [filter, query]);
+    if (sort === 'name') return [...list].sort((a, b) => a.name.localeCompare(b.name));
+    if (sort === 'category') return [...list].sort((a, b) => a.categoryName.localeCompare(b.categoryName));
+    return list;
+  }, [filter, query, sort]);
 
   // Footer occasion links (/#/templates?category=wedding) land pre-filtered,
   // and changing the filter updates the shareable URL without a page jump.
@@ -60,8 +64,8 @@ export default function Templates() {
     <main>
       <section className="page-hero">
         <div className="container">
-          <span className="eyebrow" style={{ color: 'var(--cyan)' }}>Template gallery</span>
-          <h1>Find a style that feels like your celebration</h1>
+          <span className="eyebrow">Template gallery</span>
+          <h1>Find a style that feels like <em>your celebration</em></h1>
           <p>
             Browse by occasion or search by mood. Every design becomes your own
             animated link — with your names, photos, venue, countdown and RSVP.
@@ -108,6 +112,14 @@ export default function Templates() {
                 </button>
               )}
             </label>
+            <label className="sort-box">
+              Sort
+              <select value={sort} onChange={(event) => setSort(event.target.value)} aria-label="Sort templates">
+                <option value="picks">Our picks first</option>
+                <option value="name">Name A–Z</option>
+                <option value="category">By occasion</option>
+              </select>
+            </label>
           </div>
 
           <p className="result-count" aria-live="polite">
@@ -130,22 +142,37 @@ export default function Templates() {
                     style={{ animationDelay: `${Math.min(index, 8) * 45}ms` }}
                   >
                     <div className={`template-art ${tpl.art}`} aria-hidden="true">
-                      <span className="template-art-icon">{tpl.icon}</span>
-                      <span>{tpl.line}</span>
-                      <small>{tpl.style}</small>
+                      <div className="template-art-inner">
+                        <span className="template-art-icon">{tpl.icon}</span>
+                        <span>{tpl.line}</span>
+                        <small>{tpl.style}</small>
+                      </div>
                     </div>
                     <div className="template-body">
                       <span className="tag">{tpl.categoryName}</span>
+                      <p className="template-badge">From $29 · Ready in 2–3 days</p>
                       <h2>{tpl.name}</h2>
                       <p>{tpl.description}</p>
-                      <p className="demo-note">
-                        Live demo arriving soon — order this style and we will build it around your event.
-                      </p>
+                      {tpl.demo ? (
+                        <a
+                          className="btn btn-ghost template-preview"
+                          href={tpl.demo}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={`Preview the ${tpl.name} ${tpl.categoryName} template`}
+                        >
+                          Preview template ↗
+                        </a>
+                      ) : (
+                        <p className="demo-note">
+                          Live demo arriving soon — order this style and we will build it around your event.
+                        </p>
+                      )}
                       {/* TODO: WHATSAPP_NUMBER in src/data/site.js is a placeholder — replace with the real number. */}
                       <a
                         className="btn btn-primary template-order"
                         href={whatsappLink(
-                          `Hello Bytellia Invitations! I like the ${tpl.name} ${tpl.categoryName.toLowerCase()} invitation style. Please help me order this style. My event details are: `,
+                          `Hello ADM Invitations! I like the ${tpl.name} ${tpl.categoryName.toLowerCase()} invitation style. Please help me order this style. My event details are: `,
                         )}
                         target="_blank"
                         rel="noreferrer"
@@ -172,7 +199,7 @@ export default function Templates() {
                   </button>
                   <a
                     className="btn btn-primary"
-                    href={whatsappLink('Hello Bytellia Invitations! I am looking for a custom invitation style. My event is: ')}
+                    href={whatsappLink('Hello ADM Invitations! I am looking for a custom invitation style. My event is: ')}
                     target="_blank"
                     rel="noreferrer"
                   >
@@ -187,7 +214,7 @@ export default function Templates() {
             <strong>Can’t see your exact idea?</strong>
             <span>Send us your colours, theme or inspiration on WhatsApp and we’ll design around it.</span>
             <a
-              href={whatsappLink('Hello Bytellia Invitations! I have an invitation design idea I would like to discuss.')}
+              href={whatsappLink('Hello ADM Invitations! I have an invitation design idea I would like to discuss.')}
               target="_blank"
               rel="noreferrer"
             >

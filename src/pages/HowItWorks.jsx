@@ -61,16 +61,16 @@ export default function HowItWorks({ onNavigate }) {
     <main>
       <section className="page-hero">
         <div className="container">
-          <span className="eyebrow" style={{ color: 'var(--cyan)' }}>How it works</span>
-          <h1>From “we need invitations” to replies in four easy steps</h1>
+          <span className="eyebrow" >How it works</span>
+          <h1>From “we need invitations” to replies in <em>four easy steps</em></h1>
           <p>
             No design software, no printing and no chasing guests. You chat with
             us on WhatsApp; we build the animated link.
           </p>
           <div className="hero-proof" aria-label="How it works benefits">
-            <span>✓ Tap-to-open envelope</span>
-            <span>✓ One link for everyone</span>
-            <span>✓ Live RSVP list</span>
+            <span>Tap-to-open envelope</span>
+            <span>One link for everyone</span>
+            <span>Live RSVP list</span>
           </div>
         </div>
       </section>
@@ -245,7 +245,7 @@ export default function HowItWorks({ onNavigate }) {
             {/* TODO: WHATSAPP_NUMBER in src/data/site.js is a placeholder — replace with the real number. */}
             <a
               className="btn btn-gold"
-              href={whatsappLink('Hello Bytellia Invitations! I would like to start my animated invitation. My event details are: ')}
+              href={whatsappLink('Hello Web Invitations! I would like to start my animated invitation. My event details are: ')}
               target="_blank"
               rel="noreferrer"
             >

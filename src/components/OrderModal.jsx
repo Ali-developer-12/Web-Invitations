@@ -73,7 +73,7 @@ export default function OrderModal({ plan, onClose }) {
     }
 
     const lines = [
-      'Hello Bytellia Invitations! I would like to order an invitation.',
+      'Hello Web Invitations! I would like to order an invitation.',
       '',
       `Plan: ${selectedPlan.name} ($${selectedPlan.price})`,
       `My name: ${name.trim()}`,

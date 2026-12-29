@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<!-- ============================================================
+     Emerald Nikah — Digital Wedding Invitation Template
+     Single self-contained file: inline CSS + JS, no build step.
+     Open in any browser, or with VS Code Live Server.
+     To personalise: edit the CONFIG object in the script below.
+     ============================================================ -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ahmed &amp; Fatima — Wedding Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Marcellus&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap"
+      rel="stylesheet">
+<style>
+/* ===== Design tokens (change colours here) ===== */
+:root{
+  --bg:#02120c; --dark:#06392a; --dark2:#0a5c43; --light:#f7f1de;
+  --ink:#123528; --accent:#c9a24b; --accent2:#ecd28a; --soft:#e6d9ae;
+  --script:'Amiri',serif; --serif:'Cormorant Garamond',Georgia,serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);font-family:var(--serif);color:var(--ink);
+  overflow-x:hidden}
+body.locked{overflow:hidden;height:100vh}
+/* Mobile-first invitation column (like a phone card on desktop) */
+.column{max-width:470px;margin:0 auto;position:relative;
+  box-shadow:0 0 80px rgba(0,0,0,.45);overflow:hidden;background:var(--light)}
+section{position:relative;padding:72px 34px;text-align:center}
+.dark{background:linear-gradient(170deg,var(--dark2),var(--dark) 60%);
+  color:var(--light)}
+.light{background:var(--light)}
+h1,h2{font-family:var(--script);font-weight:400;line-height:1.15}
+h2{font-size:2.6rem;margin-bottom:14px}
+.dark h2{color:var(--accent2)}
+.eyebrow{letter-spacing:.35em;text-transform:uppercase;font-size:.72rem;
+  color:var(--accent);margin-bottom:16px}
+p{font-size:1.12rem;line-height:1.75}
+.rule{width:120px;height:1px;margin:22px auto;position:relative;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+.rule::after{content:"◆";position:absolute;left:50%;top:50%;
+  transform:translate(-50%,-50%);font-size:.55rem;color:var(--accent);
+  background:inherit;padding:0 6px}
+/* Gold shimmer text */
+.shimmer{background:linear-gradient(100deg,var(--accent) 20%,
+  #fff8e1 40%,var(--accent) 60%);background-size:200% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shimmer 3.2s linear infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
+/* Scroll reveal (staggered with --d delay) */
+.reveal{opacity:0;transform:translateY(34px);
+  transition:opacity .9s ease var(--d,0s),transform .9s ease var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+
+/* ===== Hero ===== */
+.hero{min-height:100svh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;padding:64px 30px}
+.hero .deco{width:190px;max-width:60%;margin-bottom:8px;
+  will-change:transform;filter:drop-shadow(0 10px 24px rgba(0,0,0,.35))}
+.hero .kicker{font-family:var(--script);font-size:2rem;color:var(--accent2)}
+.hero h1{font-size:clamp(3.4rem,15vw,4.6rem);margin:6px 0 2px}
+.hero .amp{font-size:.55em;color:var(--accent2);display:block;line-height:.9}
+.hero .date{letter-spacing:.45em;font-size:1rem;margin-top:18px;
+  color:var(--soft)}
+.hero .tagline{font-style:italic;margin-top:14px;opacity:.9}
+.scroll-hint{margin-top:44px;font-size:.72rem;letter-spacing:.35em;
+  text-transform:uppercase;opacity:.75;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(8px)}}
+.float-slow{animation:floaty 6s ease-in-out infinite}
+@keyframes floaty{50%{transform:translateY(-12px) rotate(1.5deg)}}
+/* ===== Countdown ===== */
+.count{display:flex;justify-content:center;gap:10px;margin-top:28px}
+.count div{min-width:68px;padding:16px 6px;border:1px solid var(--accent);
+  border-radius:14px;background:rgba(255,255,255,.06);
+  box-shadow:inset 0 0 24px rgba(0,0,0,.18)}
+.count b{display:block;font-size:1.9rem;font-weight:600;color:var(--accent2);
+  font-variant-numeric:tabular-nums}
+.count span{font-size:.68rem;letter-spacing:.25em;text-transform:uppercase}
+/* ===== Schedule timeline ===== */
+.timeline{margin:34px auto 0;max-width:320px;text-align:left;position:relative}
+.timeline::before{content:"";position:absolute;left:64px;top:6px;bottom:6px;
+  width:1px;background:linear-gradient(var(--accent),transparent)}
+.timeline li{list-style:none;display:flex;gap:26px;padding:16px 0;
+  position:relative;align-items:baseline}
+.timeline time{width:44px;text-align:right;font-weight:600;
+  color:var(--accent);font-variant-numeric:tabular-nums}
+.timeline li::before{content:"◆";position:absolute;left:59px;top:20px;
+  font-size:.6rem;color:var(--accent)}
+.timeline h3{font-size:1.25rem;font-weight:600}
+.timeline p{font-size:1rem;opacity:.8}
+
+/* ===== Buttons / palette / frames ===== */
+.btn{display:inline-block;margin-top:26px;padding:15px 38px;border-radius:999px;
+  border:1px solid var(--accent);background:linear-gradient(160deg,
+  var(--accent2),var(--accent));color:#2a1c05;font-family:var(--serif);
+  font-size:1.05rem;font-weight:600;letter-spacing:.08em;cursor:pointer;
+  text-decoration:none;transition:transform .25s,box-shadow .25s;
+  box-shadow:0 10px 26px rgba(0,0,0,.25)}
+.btn:hover{transform:translateY(-3px) scale(1.02);
+  box-shadow:0 16px 34px rgba(0,0,0,.3)}
+.btn:active{transform:scale(.97)}
+.palette{display:flex;justify-content:center;gap:16px;margin:28px 0 8px}
+.palette i{width:52px;height:52px;border-radius:50%;display:block;
+  border:2px solid #fff;box-shadow:0 8px 20px rgba(0,0,0,.22);
+  transition:transform .3s}
+.palette i:hover{transform:translateY(-6px) scale(1.12)}
+.arch-frame{width:170px;height:220px;margin:0 auto 26px;
+  border:2px solid var(--accent);border-radius:999px 999px 18px 18px;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 30%,rgba(255,255,255,.35),
+  transparent 70%);box-shadow:inset 0 0 0 8px rgba(255,255,255,.25),
+  0 18px 40px rgba(0,0,0,.18)}
+.arch-frame .mono{font-family:var(--script);font-size:3.4rem;
+  color:var(--accent)}
+.venue-name{font-size:1.7rem;font-weight:600}
+.closing .mono-big{font-family:var(--script);font-size:4.2rem;
+  color:var(--accent2)}
+/* ===== Floating music toggle ===== */
+#musicBtn{position:fixed;right:18px;bottom:18px;z-index:60;width:56px;
+  height:56px;border-radius:50%;border:1px solid var(--accent);
+  background:var(--dark);color:var(--accent2);font-size:1.35rem;
+  cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.4);
+  opacity:0;pointer-events:none;transform:translateY(16px);
+  transition:opacity .5s,transform .5s}
+#musicBtn.show{opacity:1;pointer-events:auto;transform:none}
+#musicBtn.playing{animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(201,162,75,.18),
+  0 12px 30px rgba(0,0,0,.4)}}
+/* ===== Particles canvas ===== */
+#fx{position:fixed;inset:0;z-index:40;pointer-events:none}
+
+/* ===== Intro overlay (shared) ===== */
+#intro{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:26px;text-align:center;
+  padding:30px;transition:opacity .9s ease,visibility .9s}
+#intro.open{opacity:0;visibility:hidden;pointer-events:none}
+#intro .names{font-family:var(--script);font-size:clamp(2.6rem,11vw,3.6rem);
+  position:relative;z-index:3}
+#openBtn{position:relative;z-index:3;padding:15px 42px;border-radius:999px;
+  border:1px solid var(--accent);cursor:pointer;font-family:var(--serif);
+  font-size:1.08rem;font-weight:600;letter-spacing:.12em;
+  background:linear-gradient(160deg,var(--accent2),var(--accent));
+  color:#2a1c05;box-shadow:0 14px 34px rgba(0,0,0,.35);
+  transition:transform .25s}
+#openBtn:hover{transform:scale(1.05)}
+/* ===== RSVP dialog ===== */
+dialog{border:none;border-radius:24px;padding:0;max-width:min(92vw,420px);
+  width:100%;margin:auto;background:var(--light);color:var(--ink);
+  box-shadow:0 30px 80px rgba(0,0,0,.45)}
+dialog::backdrop{background:rgba(10,4,8,.65);backdrop-filter:blur(4px)}
+dialog .box{padding:34px 30px;text-align:left}
+dialog h2{text-align:center;font-size:2.3rem}
+dialog label{display:block;margin:16px 0 6px;font-weight:600}
+dialog input,dialog select{width:100%;padding:12px 14px;border-radius:12px;
+  border:1px solid #d8c9a8;font-family:var(--serif);font-size:1rem;
+  background:#fff}
+dialog .row{display:flex;gap:18px;margin-top:8px}
+dialog .row label{font-weight:400;display:flex;gap:7px;align-items:center}
+dialog .row input{width:auto}
+dialog .btn{width:100%;text-align:center}
+#thanks{display:none;text-align:center;padding:10px 0}
+#thanks .big{font-family:var(--script);font-size:2.8rem;color:var(--accent)}
+.close-x{position:absolute;top:12px;right:16px;border:none;background:none;
+  font-size:1.4rem;cursor:pointer;color:var(--ink)}
+/* ===== Reduced motion ===== */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;
+    animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+
+/* ===== Extra animation layer (heavy but transform/opacity only) ===== */
+/* Light sweep travelling across dark sections */
+.dark{overflow:hidden}
+.dark::after{content:"";position:absolute;inset:-40% -80%;pointer-events:none;
+  background:linear-gradient(105deg,transparent 42%,
+  rgba(255,240,200,.13) 50%,transparent 58%);
+  transform:translateX(-60%);animation:sweep 7s ease-in-out infinite}
+@keyframes sweep{55%,100%{transform:translateX(60%)}}
+.dark>*{position:relative;z-index:1}
+/* Hero frame drawing itself in after the intro opens */
+.hero::before{content:"";position:absolute;inset:18px;pointer-events:none;
+  border:1px solid var(--accent);opacity:0;transform:scale(1.04);
+  transition:opacity 1.4s ease .3s,transform 1.4s ease .3s}
+body.opened .hero::before{opacity:.55;transform:scale(1)}
+/* Letter-by-letter hero name reveal (spans made by JS) */
+.ltr{display:inline-block;opacity:0;transform:translateY(26px) rotate(4deg);
+  filter:blur(4px)}
+body.opened .ltr{animation:ltrIn .9s cubic-bezier(.2,.8,.25,1) forwards;
+  animation-delay:calc(.25s + var(--i)*.07s)}
+@keyframes ltrIn{to{opacity:1;transform:none;filter:blur(0)}}
+.hero .kicker,.hero .date,.hero .tagline{opacity:0;transform:translateY(16px);
+  transition:opacity 1s ease,transform 1s ease}
+body.opened .hero .kicker{opacity:1;transform:none;transition-delay:.15s}
+body.opened .hero .date{opacity:1;transform:none;transition-delay:1.15s}
+body.opened .hero .tagline{opacity:.9;transform:none;transition-delay:1.35s}
+/* Animated divider drawing in */
+.rule{transform:scaleX(0);transition:transform 1.2s ease .2s}
+.in .rule,.rule.in{transform:scaleX(1)}
+/* Countdown pulse on every second change */
+.count b.tick{animation:tick .45s ease}
+@keyframes tick{35%{transform:translateY(-4px) scale(1.14);
+  color:#fff3d6}}
+/* Palette circles bouncing in, staggered */
+.palette.in i{animation:bounceIn .8s cubic-bezier(.2,1.6,.4,1) both;
+  animation-delay:calc(var(--i)*.13s)}
+@keyframes bounceIn{from{opacity:0;transform:translateY(34px) scale(.4)}}
+/* Schedule items slide in one by one */
+.timeline li{opacity:0;transform:translateX(-30px);
+  transition:opacity .8s ease var(--d,0s),transform .8s ease var(--d,0s)}
+.timeline.in li{opacity:1;transform:none}
+/* Gentle continuous sway for ornaments / lanterns */
+.sway{transform-origin:top center;animation:sway 5s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(3.5deg)}}
+.orn{font-size:1.6rem;color:var(--accent);margin-bottom:10px;
+  will-change:transform}
+/* RSVP dialog elegant entrance */
+dialog[open]{animation:dlgIn .5s cubic-bezier(.2,1.2,.3,1)}
+@keyframes dlgIn{from{opacity:0;transform:translateY(36px) scale(.92)}}
+
+/* Intro: Islamic arch doors */
+#intro{background:var(--dark);color:var(--light)}
+.door{position:absolute;top:0;bottom:0;width:50.5%;z-index:1;
+  background:linear-gradient(160deg,var(--dark2),var(--dark));
+  transition:transform 1.3s cubic-bezier(.7,0,.2,1)}
+.door.l{left:0;border-radius:0 46% 0 0/0 22% 0 0;
+  border-right:2px solid var(--accent)}
+.door.r{right:0;border-radius:46% 0 0 0/22% 0 0 0;
+  border-left:2px solid var(--accent)}
+.door::after{content:"";position:absolute;inset:26px;border:1px solid
+  rgba(201,162,75,.45);border-radius:inherit;
+  background:repeating-conic-gradient(from 45deg,
+  rgba(201,162,75,.14) 0 12deg,transparent 12deg 24deg)}
+#intro.open .door.l{transform:translateX(-102%)}
+#intro.open .door.r{transform:translateX(102%)}
+#intro.open{transition-delay:.8s}
+.bismillah{font-family:var(--script);font-size:2.1rem;color:var(--accent2);
+  position:relative;z-index:3}
+.lantern{font-size:2.4rem;position:relative;z-index:3;
+  filter:drop-shadow(0 0 18px rgba(236,210,138,.8))}
+
+/* Geometric gold pattern strip */
+.geo{height:26px;margin:-40px -34px 34px;
+  background:repeating-conic-gradient(from 45deg,var(--accent) 0 10deg,
+  transparent 10deg 20deg),var(--dark);opacity:.9}
+</style>
+</head>
+<body class="locked">
+
+<!-- ================= INTRO ================= -->
+<div id="intro" role="dialog" aria-label="Invitation intro">
+  <div class="door l" aria-hidden="true"></div>
+<div class="door r" aria-hidden="true"></div>
+<div class="lantern sway" aria-hidden="true">🏮</div>
+<div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+  <div class="names"><span data-bind="groomName">Ahmed</span> &amp;
+    <span data-bind="brideName">Fatima</span></div>
+  <button id="openBtn" type="button">Click to Open</button>
+</div>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<main class="column">
+  <!-- ================= HERO ================= -->
+  <section class="hero dark">
+    <svg class="deco float-slow" data-parallax="0.14" viewBox="0 0 200 150" aria-hidden="true">
+<path d="M100 8 C130 34 152 52 152 92 L152 142 L48 142 L48 92 C48 52 70 34 100 8Z"
+ fill="none" stroke="#c9a24b" stroke-width="2.5"/>
+<path d="M100 24 C124 46 140 60 140 92 L140 132 L60 132 L60 92 C60 60 76 46 100 24Z"
+ fill="rgba(201,162,75,.12)" stroke="#ecd28a"/>
+<circle cx="100" cy="82" r="17" fill="none" stroke="#ecd28a" stroke-width="2"/>
+<path d="M100 58v10M88 82h24" stroke="#ecd28a" stroke-width="2"/></svg>
+    <div class="kicker">Wedding Day</div>
+    <h1 class=""><span data-name="groomName">Ahmed</span>
+      <span class="amp">&amp;</span>
+      <span data-name="brideName">Fatima</span></h1>
+    <div class="date" data-date-short>14 . 02 . 2027</div>
+    <p class="tagline">In the name of Allah, the Most Merciful</p>
+    <div class="scroll-hint">Scroll ↓</div>
+  </section>
+
+  <!-- ================= WELCOME ================= -->
+  <section class="light">
+    <div class="reveal"><div class="orn sway" data-parallax="0.08">❦</div>
+      <p class="eyebrow">Welcome</p><h2>Dear Friends &amp; Family</h2>
+      <div class="rule"></div><p>By the grace of Allah, we joyfully invite you to witness our Nikah and share in this blessed beginning. Your duas and presence mean the world to us.</p></div>
+  </section>
+
+  <!-- ================= COUNTDOWN ================= -->
+  <section class="dark">
+    <div class="reveal"><p class="eyebrow">Counting Down</p>
+      <h2>Until We Say Forever</h2><div class="rule"></div>
+      <p data-date-long>Sunday, 14 February 2027</p>
+      <div class="count" id="countdown">
+        <div><b id="cd-d">00</b><span>Days</span></div>
+        <div><b id="cd-h">00</b><span>Hours</span></div>
+        <div><b id="cd-m">00</b><span>Mins</span></div>
+        <div><b id="cd-s">00</b><span>Secs</span></div>
+      </div></div>
+  </section>
+
+  <!-- ================= SCHEDULE ================= -->
+  <section class="light">
+    <div class="geo" aria-hidden="true"></div>
+    <div class="reveal"><p class="eyebrow">Order of the Day</p>
+      <h2>Schedule of Events</h2><div class="rule"></div></div>
+    <ul class="timeline reveal"><li style="--d:0.0s"><time>16:00</time><div><h3>Guest Arrival</h3><p>Welcome drinks &amp; seating</p></div></li><li style="--d:0.16s"><time>17:00</time><div><h3>The Ceremony</h3><p>Vows &amp; blessings</p></div></li><li style="--d:0.32s"><time>18:30</time><div><h3>Dinner</h3><p>A feast with family &amp; friends</p></div></li><li style="--d:0.48s"><time>20:00</time><div><h3>Celebration</h3><p>Music, cake &amp; dancing</p></div></li></ul>
+  </section>
+
+  <!-- ================= LOCATION ================= -->
+  <section class="dark">
+    <div class="reveal"><div class="orn" data-parallax="0.08">✦</div>
+      <p class="eyebrow">Where</p><h2>The Venue</h2><div class="rule"></div>
+      <p class="venue-name" data-bind="venueName">Rosewood Gardens</p>
+      <p data-bind="venueAddress">12 Garden Avenue, Lahore</p>
+      <a class="btn" id="mapsBtn" target="_blank" rel="noopener"
+         href="https://www.google.com/maps/search/?api=1&amp;query=Lahore">
+         Open in Maps</a></div>
+  </section>
+
+  <!-- ================= DRESS CODE ================= -->
+  <section class="light">
+    <div class="reveal"><p class="eyebrow">Dress Code</p>
+      <h2>Colours of the Day</h2><div class="rule"></div>
+      <p>Gentlemen: suits or traditional formal wear.<br>
+         Ladies: elegant dresses or festive traditional outfits.<br>
+         We would love to see you in our palette:</p>
+      <div class="palette reveal"><i style="background:#06392a;--i:0"></i><i style="background:#0a5c43;--i:1"></i><i style="background:#c9a24b;--i:2"></i><i style="background:#f7f1de;--i:3"></i></div></div>
+  </section>
+
+  <!-- ================= DETAILS ================= -->
+  <section class="dark">
+    <div class="reveal"><p class="eyebrow">Good to Know</p>
+      <h2>Details</h2><div class="rule"></div>
+      <p>Your presence is the greatest gift of all. If you wish to
+         honour us with something more, a contribution towards our
+         new beginning would be warmly appreciated.</p>
+      <p style="margin-top:16px">Questions? Please contact our
+         organiser on the day — details will be shared with guests.</p></div>
+  </section>
+
+  <!-- ================= RSVP ================= -->
+  <section class="light">
+    <div class="reveal">
+      <div class="arch-frame float-slow"><span class="mono" data-initials>A&amp;F</span></div>
+      <p class="eyebrow">RSVP</p><h2>Confirm Your Attendance</h2>
+      <div class="rule"></div>
+      <p>Kindly reply so we can save you a seat.</p>
+      <button class="btn" id="rsvpOpen" type="button">RSVP Now</button>
+    </div>
+  </section>
+
+  <!-- ================= CLOSING ================= -->
+  <section class="dark closing">
+    <div class="reveal"><div class="mono-big shimmer" data-initials>A&amp;F</div>
+      <h2>Hope to See You There!</h2><div class="rule"></div>
+      <p><span data-bind="groomName">Ahmed</span> &amp;
+         <span data-bind="brideName">Fatima</span></p>
+      <p data-date-short>14 . 02 . 2027</p></div>
+  </section>
+</main>
+
+
+<!-- ================= RSVP DIALOG ================= -->
+<dialog id="rsvpDialog" aria-label="RSVP form">
+  <button class="close-x" id="rsvpClose" type="button"
+          aria-label="Close">✕</button>
+  <div class="box">
+    <form id="rsvpForm">
+      <h2>RSVP</h2>
+      <label for="f-name">Your Name</label>
+      <input id="f-name" required autocomplete="name"
+             placeholder="Full name">
+      <label>Will you attend?</label>
+      <div class="row">
+        <label><input type="radio" name="att" value="yes" checked>
+          Joyfully accepts</label>
+        <label><input type="radio" name="att" value="no">
+          Regretfully declines</label>
+      </div>
+      <label for="f-phone">Phone</label>
+      <input id="f-phone" type="tel" autocomplete="tel"
+             placeholder="+92 ...">
+      <label for="f-email">Email</label>
+      <input id="f-email" type="email" autocomplete="email"
+             placeholder="you@example.com">
+      <label for="f-guests">Number of Guests</label>
+      <select id="f-guests"><option>1</option><option>2</option>
+        <option>3</option><option>4</option><option>5+</option></select>
+      <div class="row"><label>
+        <input type="checkbox" required>
+        I agree to be contacted about this event</label></div>
+      <button class="btn" type="submit">Confirm</button>
+    </form>
+    <div id="thanks">
+      <div class="big">Thank You!</div>
+      <p>Your response has been noted. We cannot wait to
+         celebrate with you.</p>
+      <button class="btn" id="thanksClose" type="button">Close</button>
+    </div>
+  </div>
+</dialog>
+
+<button id="musicBtn" type="button" aria-pressed="false"
+        aria-label="Turn music on">♪</button>
+
+<script>
+/* ============================================================
+   CONFIG — edit ONLY this object to personalise the template.
+   Names, date, countdown and venue update automatically.
+   ============================================================ */
+const CONFIG = {
+  groomName: "Ahmed",
+  brideName: "Fatima",
+  weddingDateISO: "2027-02-14T17:00:00",
+  venueName: "Rosewood Gardens",
+  venueAddress: "12 Garden Avenue, Lahore",
+  mapsQuery: "Rosewood Gardens Lahore",
+  musicVolume: 0.16
+};
+
+/* Theme constants (music scale + particles for this design) */
+const THEME = {
+  notes: [293.66, 311.13, 369.99, 392.0, 440.0, 523.25], root: 146.83, tempo: 700,
+  particle: "dust", colors: ["#ecd28a", "#c9a24b", "#fff6d8"]
+};
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- Apply CONFIG to the page ---------- */
+document.querySelectorAll("[data-bind]").forEach(el => {
+  el.textContent = CONFIG[el.dataset.bind] || "";
+});
+const initials = CONFIG.groomName[0] + "&" + CONFIG.brideName[0];
+document.querySelectorAll("[data-initials]").forEach(el =>
+  el.textContent = initials);
+document.title = CONFIG.groomName + " & " + CONFIG.brideName +
+  " — Wedding Invitation";
+const wed = new Date(CONFIG.weddingDateISO);
+const pad = n => String(n).padStart(2, "0");
+document.querySelectorAll("[data-date-short]").forEach(el =>
+  el.textContent = pad(wed.getDate()) + " . " + pad(wed.getMonth() + 1) +
+    " . " + wed.getFullYear());
+document.querySelectorAll("[data-date-long]").forEach(el =>
+  el.textContent = wed.toLocaleDateString("en-GB",
+    {weekday: "long", day: "numeric", month: "long", year: "numeric"}));
+document.getElementById("mapsBtn").href =
+  "https://www.google.com/maps/search/?api=1&query=" +
+  encodeURIComponent(CONFIG.mapsQuery);
+
+/* Split hero names into letters for the staggered reveal */
+document.querySelectorAll("[data-name]").forEach(el => {
+  const name = CONFIG[el.dataset.name];
+  el.innerHTML = [...name].map((ch, i) =>
+    `<span class="ltr" style="--i:${i}">${ch}</span>`).join("");
+});
+
+/* ---------- Countdown (ticks every second) ---------- */
+const cd = {d: "cd-d", h: "cd-h", m: "cd-m", s: "cd-s"};
+Object.keys(cd).forEach(k => cd[k] = document.getElementById(cd[k]));
+function tickCountdown() {
+  let diff = Math.max(0, wed - Date.now());
+  const d = Math.floor(diff / 864e5), h = Math.floor(diff / 36e5) % 24,
+        m = Math.floor(diff / 6e4) % 60, s = Math.floor(diff / 1e3) % 60;
+  cd.d.textContent = pad(d); cd.h.textContent = pad(h);
+  cd.m.textContent = pad(m);
+  if (cd.s.textContent !== pad(s)) {
+    cd.s.textContent = pad(s);
+    if (!reduced) { cd.s.classList.remove("tick");
+      void cd.s.offsetWidth; cd.s.classList.add("tick"); }
+  }
+}
+tickCountdown(); setInterval(tickCountdown, 1000);
+
+/* ---------- Scroll reveals (staggered) ---------- */
+const io = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      e.target.style.setProperty("--d", (i * 0.08) + "s");
+      e.target.classList.add("in"); io.unobserve(e.target);
+    }
+  });
+}, {threshold: 0.15});
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+/* ---------- Parallax layers (transform only) ---------- */
+const layers = [...document.querySelectorAll("[data-parallax]")];
+if (!reduced && layers.length) {
+  let ticking = false;
+  addEventListener("scroll", () => {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(() => {
+      layers.forEach(el => {
+        const r = el.getBoundingClientRect();
+        const off = (r.top + r.height / 2 - innerHeight / 2) *
+          parseFloat(el.dataset.parallax);
+        el.style.translate = "0 " + (-off).toFixed(1) + "px";
+      });
+      ticking = false;
+    });
+  }, {passive: true});
+}
+
+/* ---------- RSVP dialog (front-end demo, sends nothing) ---------- */
+const dlg = document.getElementById("rsvpDialog");
+document.getElementById("rsvpOpen").addEventListener("click", () =>
+  dlg.showModal());
+document.getElementById("rsvpClose").addEventListener("click", () =>
+  dlg.close());
+document.getElementById("rsvpForm").addEventListener("submit", e => {
+  e.preventDefault();
+  document.getElementById("rsvpForm").style.display = "none";
+  document.getElementById("thanks").style.display = "block";
+});
+document.getElementById("thanksClose").addEventListener("click", () =>
+  dlg.close());
+
+/* ============================================================
+   Background music — generated live with WebAudio.
+   No audio files, nothing copyrighted. A soft piano-like
+   arpeggio + warm pad, looping seamlessly. Browsers only
+   allow sound after a tap, so it starts on the intro click.
+   ============================================================ */
+let audioCtx = null, master = null, musicTimer = null, step = 0;
+const pattern = [0, 2, 4, 3, 5, 4, 2, 1, 0, 2, 4, 5, 4, 3, 2, 1];
+function playNote(freq, vol, dur, type) {
+  const t = audioCtx.currentTime;
+  const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+  osc.type = type || "triangle"; osc.frequency.value = freq;
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(vol, t + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  osc.connect(g).connect(master); osc.start(t); osc.stop(t + dur + 0.1);
+  /* soft harmonic, like a piano string */
+  const h = audioCtx.createOscillator(), hg = audioCtx.createGain();
+  h.type = "sine"; h.frequency.value = freq * 2;
+  hg.gain.setValueAtTime(vol * 0.35, t);
+  hg.gain.exponentialRampToValueAtTime(0.0001, t + dur * 0.6);
+  h.connect(hg).connect(master); h.start(t); h.stop(t + dur);
+}
+function musicStep() {
+  const idx = pattern[step % pattern.length];
+  playNote(THEME.notes[idx], 0.5, 1.6);
+  if (step % 8 === 0) {           /* warm pad chord underneath */
+    playNote(THEME.root, 0.22, 4.5, "sine");
+    playNote(THEME.root * 1.5, 0.14, 4.5, "sine");
+    playNote(THEME.root * 2, 0.10, 4.5, "sine");
+  }
+  step++;
+}
+function startMusic() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    master = audioCtx.createGain();
+    master.gain.value = CONFIG.musicVolume;
+    master.connect(audioCtx.destination);
+  }
+  if (audioCtx.state === "suspended") audioCtx.resume();
+  if (!musicTimer) { musicStep();
+    musicTimer = setInterval(musicStep, THEME.tempo); }
+  updateMusicBtn(true);
+}
+const musicBtn = document.getElementById("musicBtn");
+function updateMusicBtn(playing) {
+  musicBtn.textContent = playing ? "♪" : "✕";
+  musicBtn.classList.toggle("playing", playing);
+  musicBtn.setAttribute("aria-pressed", String(playing));
+  musicBtn.setAttribute("aria-label",
+    playing ? "Turn music off" : "Turn music on");
+}
+musicBtn.addEventListener("click", () => {
+  if (!audioCtx || audioCtx.state === "suspended") startMusic();
+  else { audioCtx.suspend(); updateMusicBtn(false); }
+});
+
+/* ============================================================
+   Layered particles — petals / gold dust / stars / leaves.
+   Two depth layers (small+slow behind, big+fast in front),
+   count capped for mobile. Canvas, pointer-events: none.
+   ============================================================ */
+const canvas = document.getElementById("fx"), ctx = canvas.getContext("2d");
+let W, H, parts = [], shooting = null;
+function sizeCanvas() {
+  W = canvas.width = innerWidth; H = canvas.height = innerHeight;
+}
+function makeParts() {
+  const cap = innerWidth < 600 ? 44 : 72;      /* mobile cap */
+  parts = Array.from({length: cap}, (_, i) => {
+    const front = i % 3 === 0;                 /* depth layer */
+    return {
+      x: Math.random() * W, y: Math.random() * H,
+      r: (front ? 5 : 2.4) + Math.random() * (front ? 6 : 3),
+      vy: (front ? 0.55 : 0.28) + Math.random() * 0.5,
+      sway: Math.random() * Math.PI * 2,
+      swaySpeed: 0.008 + Math.random() * 0.016,
+      rot: Math.random() * Math.PI * 2,
+      vr: (Math.random() - 0.5) * 0.02,
+      alpha: front ? 0.85 : 0.45,
+      tw: Math.random() * Math.PI * 2,
+      leaf: Math.random() < 0.22,
+      color: THEME.colors[i % THEME.colors.length]
+    };
+  });
+}
+function drawPetal(p) {
+  ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+  ctx.globalAlpha = p.alpha; ctx.fillStyle = p.color;
+  ctx.beginPath();
+  ctx.ellipse(0, 0, p.r * 0.62, p.r, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+function drawDot(p, glow) {
+  ctx.save(); ctx.globalAlpha = p.alpha; ctx.fillStyle = p.color;
+  if (glow) { ctx.shadowColor = p.color; ctx.shadowBlur = 12; }
+  ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 0.42, 0, Math.PI * 2);
+  ctx.fill(); ctx.restore();
+}
+function animateFx() {
+  ctx.clearRect(0, 0, W, H);
+  for (const p of parts) {
+    p.sway += p.swaySpeed; p.rot += p.vr; p.tw += 0.03;
+    if (THEME.particle === "star") {
+      p.y += p.vy * 0.12; p.x += Math.sin(p.sway) * 0.15;
+      p.alpha = 0.35 + Math.abs(Math.sin(p.tw)) * 0.65;
+      drawDot(p, true);
+    } else if (THEME.particle === "dust") {
+      p.y -= p.vy * 0.55; p.x += Math.sin(p.sway) * 0.5;
+      if (p.leaf) drawPetal(p); else drawDot(p, true);
+    } else {                                   /* petals */
+      p.y += p.vy; p.x += Math.sin(p.sway) * 0.9;
+      if (p.leaf && p.r < 6) drawDot(p, false); else drawPetal(p);
+    }
+    if (p.y > H + 24) { p.y = -24; p.x = Math.random() * W; }
+    if (p.y < -24) { p.y = H + 24; p.x = Math.random() * W; }
+    if (p.x > W + 24) p.x = -24;
+    if (p.x < -24) p.x = W + 24;
+  }
+  /* Occasional shooting star (Midnight Navy) */
+  if (THEME.particle === "star") {
+    if (!shooting && Math.random() < 0.004)
+      shooting = {x: W * (0.3 + Math.random() * 0.6),
+                  y: H * Math.random() * 0.3, life: 1};
+    if (shooting) {
+      const s = shooting; s.x -= 9; s.y += 5.5; s.life -= 0.016;
+      const grad = ctx.createLinearGradient(s.x, s.y, s.x + 110, s.y - 66);
+      grad.addColorStop(0, "rgba(255,255,255," + (0.9 * s.life) + ")");
+      grad.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.strokeStyle = grad; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.moveTo(s.x, s.y);
+      ctx.lineTo(s.x + 110, s.y - 66); ctx.stroke();
+      if (s.life <= 0) shooting = null;
+    }
+  }
+  requestAnimationFrame(animateFx);
+}
+sizeCanvas(); makeParts();
+addEventListener("resize", () => { sizeCanvas(); makeParts(); });
+if (!reduced) animateFx();
+
+/* ---------- Intro opener ---------- */
+document.getElementById("openBtn").addEventListener("click", () => {
+  document.getElementById("intro").classList.add("open");
+  document.body.classList.remove("locked");
+  document.body.classList.add("opened");
+  musicBtn.classList.add("show");
+  startMusic();            /* allowed now: this click is the user tap */
+});
+</script>
+</body>
+</html>

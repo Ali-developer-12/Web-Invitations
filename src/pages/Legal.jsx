@@ -37,7 +37,7 @@ const CONTENT = {
     eyebrow: 'Terms',
     title: 'Terms of service',
     intro:
-      'Plain-English terms for ordering an animated invitation from Bytellia Invitations.',
+      'Plain-English terms for ordering an animated invitation from Web Invitations.',
     sections: [
       {
         heading: 'Preview before you pay',
@@ -89,7 +89,7 @@ export default function Legal({ kind }) {
           <p className="legal-note">
             Questions about this page?{' '}
             <a
-              href={whatsappLink('Hello Bytellia Invitations! I have a question about your terms or privacy policy.')}
+              href={whatsappLink('Hello Web Invitations! I have a question about your terms or privacy policy.')}
               target="_blank"
               rel="noreferrer"
             >

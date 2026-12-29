@@ -97,7 +97,7 @@ function defaultDate() {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
 
-const STORAGE_KEY = 'bytellia-builder-v1';
+const STORAGE_KEY = 'web-invitations-builder-v1';
 
 function loadSavedForm() {
   try {
@@ -166,7 +166,7 @@ function Watermark() {
   return (
     <div className="watermark" aria-hidden="true">
       {Array.from({ length: 12 }).map((_, i) => (
-        <span key={i}>SAMPLE • BYTELLIA</span>
+        <span key={i}>SAMPLE • WEB INVITATIONS</span>
       ))}
     </div>
   );
@@ -222,7 +222,7 @@ export default function Builder({ onNavigate }) {
       return;
     }
     const lines = [
-      'Hello Bytellia Invitations! I built a sample preview and would like to order this invitation.',
+      'Hello Web Invitations! I built a sample preview and would like to order this invitation.',
       '',
       `Occasion: ${form.eventType}`,
       `Names / host: ${form.names.trim()}`,
@@ -253,17 +253,17 @@ export default function Builder({ onNavigate }) {
     <main>
       <section className="page-hero">
         <div className="container">
-          <span className="eyebrow" style={{ color: 'var(--cyan)' }}>Free sample preview</span>
-          <h1>Create your invitation preview</h1>
+          <span className="eyebrow">Free sample preview</span>
+          <h1>Create your invitation <em>preview</em></h1>
           <p>
             Type your details and watch your animated invitation come to life.
             Tap the envelope to open it, just like your guests will. Order on
             WhatsApp when you love it — the watermark comes off.
           </p>
           <div className="hero-proof" aria-label="Builder benefits">
-            <span>✓ Instant live preview</span>
-            <span>✓ No sign-up</span>
-            <span>✓ Pay only when happy</span>
+            <span>Instant live preview</span>
+            <span>No sign-up</span>
+            <span>Pay only when happy</span>
           </div>
         </div>
       </section>
@@ -338,6 +338,7 @@ export default function Builder({ onNavigate }) {
                   <input
                     id="builder-date"
                     type="date"
+                    min={new Date().toISOString().slice(0, 10)}
                     value={form.date}
                     onChange={set('date')}
                     onBlur={blur('date')}

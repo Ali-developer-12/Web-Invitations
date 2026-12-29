@@ -1,8 +1,17 @@
 import { useEffect, useState } from 'react';
 import { NAV_LINKS, whatsappLink } from '../data/site.js';
+import LogoMark from './LogoMark.jsx';
 
 export default function Navbar({ page }) {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -12,18 +21,17 @@ export default function Navbar({ page }) {
   }, [open]);
 
   return (
-    <header className="navbar">
+    <header className={`navbar${scrolled ? ' scrolled' : ''}`}>
       <div className="container navbar-inner">
         <a
           className="logo"
           href="#/"
           onClick={() => setOpen(false)}
-          aria-label="Bytellia Invitations — go to home page"
+          aria-label="ADM Invitations — go to home page"
         >
-          <span className="logo-mark" aria-hidden="true">✉️</span>
-          <span>
-            bytellia
-            <small>Invitations</small>
+          <LogoMark />
+          <span className="logo-word">
+            ADM<span className="dot"> </span>Invitations
           </span>
         </a>
 
@@ -53,7 +61,7 @@ export default function Navbar({ page }) {
           {/* TODO: WHATSAPP_NUMBER in src/data/site.js is a placeholder — replace with the real number. */}
           <a
             className="btn btn-gold nav-cta"
-            href={whatsappLink('Hello Bytellia Invitations! I would like an animated invitation for my event.')}
+            href={whatsappLink('Hello ADM Invitations! I would like an animated invitation for my event.')}
             target="_blank"
             rel="noreferrer"
           >
