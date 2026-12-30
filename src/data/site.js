@@ -1,5 +1,5 @@
 export const SITE_NAME = 'Bytellia';
-export const WHATSAPP_NUMBER = '923454293471';
+export const WHATSAPP_NUMBER = '923338054030';
 export const CONTACT_EMAIL = 'hello@bytellia.com';
 
 export function whatsappLink(message) {
