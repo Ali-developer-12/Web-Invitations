@@ -12,7 +12,7 @@ const HaveliDusk = lazy(() => import('./templates/wedding/HaveliDusk.jsx'));
 
 const PAGE_META = {
   home: {
-    title: 'Bytellia Digital Invitations',
+    title: 'EventInvite by Bytellia',
     description: 'Animated and 3D digital invitations, personalised by Bytellia and shared with one link.',
   },
   templates: {
