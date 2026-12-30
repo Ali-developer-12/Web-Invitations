@@ -1,6 +1,6 @@
 {
-  "name": "Bytellia Digital Invitations",
-  "short_name": "Bytellia",
+  "name": "EventInvite by Bytellia",
+  "short_name": "EventInvite",
   "description": "Animated and 3D digital invitations by Bytellia.",
   "start_url": "/",
   "display": "standalone",
