@@ -67,6 +67,7 @@ export const TEMPLATES = [
   template('midnight-navy', 'wedding', 'Wedding', '', 'Midnight Navy', 'Modern · navy · minimal', 'Save the Date', '', 'A modern navy design with clean type and a sparkling countdown.', '/templates/wedding/03-midnight-navy.html'),
   template('blush-garden', 'wedding', 'Wedding', '', 'Blush Garden', 'Floral · blush · romantic', 'Together with their families', 'art-garden', 'Soft blush florals for garden and outdoor wedding celebrations.', '/templates/wedding/04-blush-garden.html'),
   template('lake-terrace', 'wedding', 'Wedding', '', 'Lake Terrace Wedding', 'Classic · garden · formal', 'Ahmed & Fatima', '', 'An elegant lake-side wedding invitation with a formal garden presentation.', '/templates/wedding/Lake Terrace Wedding Template'),
+  template('haveli-dusk', 'wedding', 'Wedding', '', 'Haveli Dusk', 'Haveli · burgundy · gold', 'Maryam & Ali', 'art-gold', 'Envelope-opening haveli wedding invitation with layered paper-theatre scenes, music and RSVP.', '#/haveli'),
 
   template('sky-celebration', 'birthday', 'Birthday', '', 'Sky Celebration', 'Bright · playful · confetti', 'You are invited!', 'art-cyan', 'A bright birthday scene with a candlelit cake, drifting lights, and confetti.'),
   template('little-explorer', 'birthday', 'Birthday', '', 'Little Explorer', 'Kids · adventure · cute', 'Join the adventure', 'art-garden', 'A balloon-filled birthday invitation with an illustrated trail of little discoveries.'),

@@ -8,6 +8,7 @@ const Home = lazy(() => import('./pages/Home.jsx'));
 const Templates = lazy(() => import('./pages/Templates.jsx'));
 const Started = lazy(() => import('./pages/Pricing.jsx'));
 const Invitation = lazy(() => import('./pages/Invitation.jsx'));
+const HaveliDusk = lazy(() => import('./templates/wedding/HaveliDusk.jsx'));
 
 const PAGE_META = {
   home: {
@@ -26,6 +27,10 @@ const PAGE_META = {
     title: 'Invitation Preview | Bytellia',
     description: 'Open a sample Bytellia digital invitation.',
   },
+  haveli: {
+    title: 'Haveli Dusk Wedding Invitation | Bytellia',
+    description: 'Envelope-opening haveli wedding invitation with layered scenes, music and RSVP.',
+  },
 };
 
 function pageFromHash() {
@@ -34,6 +39,7 @@ function pageFromHash() {
   if (id === 'templates') return 'templates';
   if (id === 'started' || id === 'pricing' || id === 'lets-get-started') return 'started';
   if (id === 'invite') return 'invite';
+  if (id === 'haveli' || id === 'haveli-dusk') return 'haveli';
   return 'home';
 }
 
@@ -52,6 +58,7 @@ export default function App() {
   const contentRef = useRef(null);
   const previousHash = useRef(hash);
   const reduceMotion = Boolean(useReducedMotion());
+  const isInvitationView = page === 'invite' || page === 'haveli';
 
   const navigate = (target) => {
     const [id, query] = target.split('?');
@@ -67,9 +74,9 @@ export default function App() {
 
   useEffect(() => {
     const meta = PAGE_META[page];
-    if (page !== 'invite') document.title = meta.title;
+    if (!isInvitationView) document.title = meta.title;
     document.querySelector('meta[name="description"]')?.setAttribute('content', meta.description);
-  }, [page]);
+  }, [page, isInvitationView]);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -79,14 +86,14 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <a className="skip-link" href={page === 'invite' ? '#invite-main' : '#main-content'}>Skip to content</a>
-      {page !== 'invite' && <Navbar page={page} onNavigate={navigate} />}
+      <a className="skip-link" href={isInvitationView ? '#invite-main' : '#main-content'}>Skip to content</a>
+      {!isInvitationView && <Navbar page={page} onNavigate={navigate} />}
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
           id="main-content"
           ref={contentRef}
           tabIndex="-1"
-          key={page === 'invite' ? window.location.hash : page}
+          key={isInvitationView ? window.location.hash : page}
           initial={reduceMotion ? false : { opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           exit={reduceMotion ? undefined : { opacity: 0, y: -4 }}
@@ -98,11 +105,12 @@ export default function App() {
               {page === 'templates' && <Templates onNavigate={navigate} />}
               {page === 'started' && <Started onNavigate={navigate} />}
               {page === 'invite' && <Invitation onNavigate={navigate} />}
+              {page === 'haveli' && <HaveliDusk />}
             </Suspense>
           </ErrorBoundary>
         </motion.div>
       </AnimatePresence>
-      {page !== 'invite' && <Footer onNavigate={navigate} />}
+      {!isInvitationView && <Footer onNavigate={navigate} />}
     </MotionConfig>
   );
 }
