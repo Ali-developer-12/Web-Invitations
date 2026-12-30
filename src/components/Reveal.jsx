@@ -1,42 +1,21 @@
-import { useEffect, useRef } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 
-// Scroll-reveal wrapper: fades/slides content in when it enters the viewport.
-export default function Reveal({ children, className = '', as: Tag = 'div', variant = 'up', delay = 0 }) {
-  const ref = useRef(null);
+export default function Reveal({ children, className = '', delay = 0 }) {
+  const reduceMotion = useReducedMotion();
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return undefined;
-    if (
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-      !('IntersectionObserver' in window)
-    ) {
-      el.classList.add('is-visible');
-      return undefined;
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: '0px 0px -6% 0px' },
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  const variantClass = variant === 'up' ? '' : ` reveal-${variant}`;
   return (
-    <Tag
-      ref={ref}
-      className={`reveal${variantClass} ${className}`.trim()}
-      style={delay ? { transitionDelay: `${delay}ms` } : undefined}
+    <motion.div
+      className={`reveal ${className}`}
+      initial={reduceMotion ? false : { opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{
+        duration: reduceMotion ? 0 : 0.68,
+        delay: reduceMotion ? 0 : delay / 1000,
+        ease: [0.2, 0.75, 0.25, 1],
+      }}
     >
       {children}
-    </Tag>
+    </motion.div>
   );
 }

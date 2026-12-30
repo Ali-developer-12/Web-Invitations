@@ -1,17 +1,20 @@
 import { useEffect, useState } from 'react';
-import { NAV_LINKS, whatsappLink } from '../data/site.js';
+import { NAV_LINKS } from '../data/site.js';
 import LogoMark from './LogoMark.jsx';
 
 export default function Navbar({ page }) {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [theme, setTheme] = useState(() => {
+    const saved = localStorage.getItem('bytellia-theme');
+    return saved === 'dark' || saved === 'light'
+      ? saved
+      : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  });
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem('bytellia-theme', theme);
+  }, [theme]);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -21,18 +24,16 @@ export default function Navbar({ page }) {
   }, [open]);
 
   return (
-    <header className={`navbar${scrolled ? ' scrolled' : ''}`}>
+    <header className="navbar">
       <div className="container navbar-inner">
         <a
           className="logo"
           href="#/"
           onClick={() => setOpen(false)}
-          aria-label="ADM Invitations — go to home page"
+          aria-label="Bytellia, go to home page"
         >
           <LogoMark />
-          <span className="logo-word">
-            ADM<span className="dot"> </span>Invitations
-          </span>
+          <span className="logo-word">bytellia</span>
         </a>
 
         <button
@@ -43,7 +44,7 @@ export default function Navbar({ page }) {
           aria-controls="primary-navigation"
           onClick={() => setOpen((v) => !v)}
         >
-          {open ? '✕' : '☰'}
+          <span aria-hidden="true">{open ? 'Close' : 'Menu'}</span>
         </button>
 
         <nav id="primary-navigation" className={`nav-links${open ? ' open' : ''}`} aria-label="Main navigation">
@@ -58,15 +59,22 @@ export default function Navbar({ page }) {
               {link.label}
             </a>
           ))}
-          {/* TODO: WHATSAPP_NUMBER in src/data/site.js is a placeholder — replace with the real number. */}
           <a
-            className="btn btn-gold nav-cta"
-            href={whatsappLink('Hello ADM Invitations! I would like an animated invitation for my event.')}
-            target="_blank"
-            rel="noreferrer"
+            className="nav-cta"
+            href="#/started"
+            onClick={() => setOpen(false)}
           >
-            Order on WhatsApp
+            Choose a package
           </a>
+          <button
+            type="button"
+            className="theme-toggle"
+            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+            aria-pressed={theme === 'dark'}
+            onClick={() => setTheme((value) => value === 'dark' ? 'light' : 'dark')}
+          >
+            {theme === 'dark' ? 'Light' : 'Dark'}
+          </button>
         </nav>
       </div>
     </header>

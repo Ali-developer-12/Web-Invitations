@@ -1,318 +1,415 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import Reveal from '../components/Reveal.jsx';
-import OrderModal from '../components/OrderModal.jsx';
-import PlanCard from '../components/PlanCard.jsx';
-import FaqAccordion from '../components/FaqAccordion.jsx';
-import { CATEGORIES, FAQS, PRICING_PLANS, whatsappLink } from '../data/site.js';
+import { TEMPLATES } from '../data/templates.js';
+import { PRICING_PLANS } from '../data/site.js';
 
-// TODO (team): replace placeholder template teasers with real template demos.
-const TEMPLATE_TEASERS = [
-  { id: 'golden-vows', name: 'Golden Vows', occasion: 'Wedding', art: 'art-gold', line: 'A & J — Save the Date' },
-  { id: 'midnight-gala', name: 'Midnight Gala', occasion: 'New Year / Party', art: '', line: 'Ring in the New Year' },
-  { id: 'sky-celebration', name: 'Sky Celebration', occasion: 'Birthday', art: 'art-cyan', line: 'You are invited!' },
+const EVENT_TYPES = [
+  'Weddings',
+  'Birthdays',
+  'Engagements',
+  'Anniversaries',
+  'Baby Showers',
+  'Graduation Parties',
+  'Corporate Events',
+  'Other Celebrations',
 ];
 
-const SCENE_LINES = {
-  wedding: 'Amelia & James',
-  birthday: 'You are invited!',
-  christmas: 'A Christmas gathering',
-  'new-year': 'Ring in the New Year',
-  'baby-shower': 'A little one is coming',
-  corporate: 'You are cordially invited',
-};
-
-const MARQUEE = [
-  'Weddings', 'Mehndi & Nikah', 'Birthdays', 'Baby Showers', 'Christmas',
-  'New Year', 'Engagements', 'Corporate Galas', 'Walima & Reception', 'Milestone Parties',
+const BENEFITS = [
+  ['01', 'A considered first impression', 'An invitation designed to set the tone before the celebration begins.'],
+  ['02', 'Details that feel like yours', 'Names, dates, places and the personal touches that make the occasion specific.'],
+  ['03', 'One link to share', 'Send the finished invitation from a browser, wherever your guests are.'],
+  ['04', 'Made for the screen in your hand', 'A portrait-first experience designed to feel at home on a phone.'],
 ];
 
-const PETALS = [
-  { left: '6%', delay: '0s', dur: '11s', size: 13 },
-  { left: '16%', delay: '3.2s', dur: '13s', size: 10 },
-  { left: '38%', delay: '1.4s', dur: '12s', size: 12 },
-  { left: '57%', delay: '5s', dur: '14s', size: 9 },
-  { left: '72%', delay: '2.2s', dur: '11.5s', size: 13 },
-  { left: '86%', delay: '4.1s', dur: '12.5s', size: 10 },
-  { left: '94%', delay: '0.8s', dur: '13.5s', size: 11 },
+const INCLUDED = [
+  ['Personalized design', 'Your event details are worked into the selected invitation style.'],
+  ['Animated presentation', 'The invitation opens with the movement made for its design.'],
+  ['Event information', 'Share the names, date, time and venue your guests need.'],
+  ['Shareable link', 'Send the finished invitation through one convenient link.'],
 ];
 
-const STEPS = [
-  {
-    title: 'Pick a design & plan',
-    text: 'Choose a style you love and the plan that fits your event — Essential, Premium or Luxury.',
-  },
-  {
-    title: 'Send your details',
-    text: 'Tap Buy and you land on our WhatsApp. Share names, date, venue and photos — we do the rest.',
-  },
-  {
-    title: 'Share one beautiful link',
-    text: 'Within 2–3 days you receive your animated invitation link. Send it to guests and watch RSVPs arrive.',
-  },
+const FAQS = [
+  ['What is a digital invitation?', 'It is a personalized invitation page designed for phones and other screens, created around your event and shared through one link.'],
+  ['How do I order?', 'Browse a template, choose a package, and use the WhatsApp button to send Bytellia your event details.'],
+  ['Can I choose a design?', 'Yes. The Templates page shows the available styles, and you can carry your selection into the ordering page.'],
+  ['Can I customize my invitation?', 'Yes. You can share names, dates, venues, event details and available photos with the Bytellia team.'],
+  ['How will I receive it?', 'Bytellia creates the invitation and provides the finished shareable link.'],
+  ['How do I share the invitation?', 'Send the finished link through WhatsApp, email or any platform you normally use.'],
+  ['Does it work on mobile?', 'Yes. The invitation and the product website are designed for mobile, tablet and desktop screens.'],
 ];
 
-function HeroCard({ onNavigate }) {
-  const [opened, setOpened] = useState(false);
-  const days = Math.max(0, Math.ceil((new Date('2027-09-12T16:00:00') - Date.now()) / 86400000));
+const HERO_PHONES = [
+  { id: 'emerald-nikah', className: 'phone-left', angle: -12, delay: 0.12 },
+  { id: 'royal-burgundy', className: 'phone-main', angle: -2, delay: 0 },
+  { id: 'lake-terrace', className: 'phone-right', angle: 11, delay: 0.22 },
+];
+
+function InvitationPhone({ template, className, angle, delay, paused, reduceMotion }) {
+  const isPrimary = className === 'phone-main';
+  const settle = {
+    opacity: 1,
+    y: 0,
+    rotateX: 0,
+    rotateY: angle,
+    rotateZ: angle,
+    scale: 1,
+  };
+  const float = {
+    opacity: 1,
+    y: [0, -9, 0],
+    rotateX: [0, 1.4, 0],
+    rotateY: angle,
+    rotateZ: [angle, angle + 1, angle],
+    scale: 1,
+  };
+
   return (
-    <div className="hero-phone-wrap">
-      <div className="invite-glow" aria-hidden="true" />
-      <span className="sparkle" style={{ top: '5%', left: '10%', fontSize: '1.4rem' }} aria-hidden="true">✦</span>
-      <span className="sparkle" style={{ top: '14%', right: '6%', fontSize: '1rem', animationDelay: '0.7s' }} aria-hidden="true">✦</span>
-      <span className="sparkle" style={{ bottom: '16%', left: '4%', fontSize: '0.9rem', animationDelay: '1.3s' }} aria-hidden="true">✦</span>
-      <div className="hero-phone">
-        <div className="hero-invite">
-          {!opened ? (
-            <div>
-              <p className="for">For our favourite people</p>
-              <p className="names">Amelia <span className="amp">&amp;</span> James</p>
-              <button type="button" className="seal" onClick={() => setOpened(true)} aria-label="Break the seal and open the sample invitation">B</button>
-              <p className="tap-hint">Tap to break the seal</p>
-            </div>
-          ) : (
-            <div className="hero-opened">
-              <p className="for">Together with their families</p>
-              <p className="names">Amelia <span className="amp">&amp;</span> James</p>
-              <p className="date">Saturday · 12 September 2027</p>
-              <p className="venue">The Rosewood Manor, London</p>
-              <div className="countdown" aria-label={`${days} days to go`}>
-                <span>{days}<small>Days</small></span>
-                <span>4<small>PM start</small></span>
-                <span>1<small>Link</small></span>
-              </div>
-              <button type="button" className="rsvp-btn" onClick={() => onNavigate('builder')}>Create yours free</button>
-            </div>
-          )}
-        </div>
-      </div>
-    </div>
+    <motion.div
+      className={`phone ${className}`}
+      initial={reduceMotion ? false : { opacity: 0, y: 48, rotateZ: angle + 5, scale: 0.94 }}
+      animate={reduceMotion || paused ? settle : float}
+      transition={{
+        opacity: { duration: reduceMotion ? 0 : 0.8, delay: reduceMotion ? 0 : delay },
+        scale: { duration: reduceMotion ? 0 : 0.8, delay: reduceMotion ? 0 : delay },
+        y: reduceMotion || paused
+          ? { duration: 0.2 }
+          : { duration: 6.4, repeat: Infinity, ease: 'easeInOut', delay },
+        rotateX: reduceMotion || paused
+          ? { duration: 0.2 }
+          : { duration: 7.2, repeat: Infinity, ease: 'easeInOut', delay },
+        rotateZ: reduceMotion || paused
+          ? { duration: 0.2 }
+          : { duration: 7.2, repeat: Infinity, ease: 'easeInOut', delay },
+      }}
+      whileHover={reduceMotion ? undefined : { y: -12, rotateY: angle + 3 }}
+      aria-hidden={!isPrimary}
+    >
+      <img
+        src={template.previewImage}
+        alt={isPrimary ? `${template.name} invitation preview` : ''}
+        width="390"
+        height="844"
+        loading="eager"
+        fetchpriority={isPrimary ? 'high' : 'auto'}
+        decoding="async"
+      />
+      <span className="phone-camera" aria-hidden="true" />
+      <span className="phone-reflection" aria-hidden="true" />
+    </motion.div>
   );
 }
 
 export default function Home({ onNavigate }) {
-  const [orderPlan, setOrderPlan] = useState(null);
+  const [openFaq, setOpenFaq] = useState(0);
+  const [motionPaused, setMotionPaused] = useState(false);
+  const reduceMotion = Boolean(useReducedMotion());
+  const heroRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
+  const heroDrift = useTransform(scrollYProgress, [0, 1], [0, -52]);
+  const featured = ['royal-burgundy', 'emerald-nikah', 'lake-terrace']
+    .map((id) => TEMPLATES.find((template) => template.id === id))
+    .filter(Boolean);
+  const heroPhones = HERO_PHONES
+    .map((phone) => ({ ...phone, template: TEMPLATES.find((item) => item.id === phone.id) }))
+    .filter((phone) => phone.template);
+
+  const chooseTemplate = (template) => {
+    onNavigate(`started?template=${encodeURIComponent(template.id)}&templateName=${encodeURIComponent(template.name)}`);
+  };
 
   return (
     <main>
-      {/* Hero */}
-      <section className="hero">
-        {PETALS.map((petal, i) => (
-          <span
-            key={i}
-            className="petal"
-            aria-hidden="true"
-            style={{
-              left: petal.left,
-              width: petal.size,
-              height: petal.size * 1.3,
-              animationDelay: petal.delay,
-              animationDuration: petal.dur,
-            }}
-          />
-        ))}
-        <div className="container hero-grid">
-          <div>
-            <span className="eyebrow left hero-enter">
-              Animated digital invitations
-            </span>
-            <h1 className="hero-enter d1">
-              An invitation your guests will <span className="shine">love to open</span>
+      <section className="home-hero" ref={heroRef}>
+        <div className="container home-hero-grid">
+          <Reveal className="hero-copy">
+            <p className="eyebrow">Digital invitations by Bytellia</p>
+            <h1>
+              Every celebration
+              <span className="hero-type">begins with a feeling.</span>
             </h1>
-            <p className="hero-sub hero-enter d2">
-              Weddings, birthdays, baby showers, Christmas, New Year and corporate
-              events — one beautiful animated link with RSVP, countdown, music and
-              venue map. No printing, no postage, ready in days.
+            <p className="hero-lede">
+              A digital invitation shaped around your celebration, animated to open with care and ready to share through one link.
             </p>
-            <div className="hero-actions hero-enter d3">
-              <button type="button" className="btn btn-gold" onClick={() => onNavigate('builder')}>
-                Create my free preview
-              </button>
-              <button type="button" className="btn btn-ghost-light" onClick={() => onNavigate('templates')}>
-                Browse templates
-              </button>
+            <div className="hero-actions">
+              <motion.button
+                type="button"
+                className="btn btn-primary"
+                whileHover={reduceMotion ? undefined : { y: -3 }}
+                whileTap={reduceMotion ? undefined : { scale: 0.98 }}
+                onClick={() => onNavigate('templates')}
+              >
+                Browse invitation designs
+              </motion.button>
+              <motion.button
+                type="button"
+                className="btn btn-secondary"
+                whileHover={reduceMotion ? undefined : { y: -3 }}
+                whileTap={reduceMotion ? undefined : { scale: 0.98 }}
+                onClick={() => onNavigate('started')}
+              >
+                See package options
+              </motion.button>
             </div>
-            <p className="hero-note hero-enter d4">
-              <span>Free preview first</span>
-              <span>Ready in 2–3 days</span>
-              <span>One link for every guest</span>
-            </p>
-          </div>
-          <HeroCard onNavigate={onNavigate} />
-        </div>
-        <div className="marquee" aria-hidden="true">
-          <div className="marquee-track">
-            {[0, 1].map((copy) => (
-              <span key={copy} style={{ display: 'contents' }}>
-                {MARQUEE.map((item) => (
-                  <span key={`${copy}-${item}`}>{item}</span>
-                ))}
-              </span>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Trust stats — TODO (team): replace with real numbers as orders come in. */}
-      <section className="stats" aria-label="ADM Invitations in numbers">
-        <div className="container stats-grid">
-          <div><strong>2–3 <em>days</em></strong><span>typical delivery</span></div>
-          <div><strong>1 <em>link</em></strong><span>for every guest</span></div>
-          <div><strong>6+</strong><span>occasion styles</span></div>
-          <div><strong>WhatsApp</strong><span>easy ordering &amp; support</span></div>
-        </div>
-      </section>
-
-      {/* Categories */}
-      <section className="section">
-        <div className="container">
-          <Reveal className="section-head">
-            <span className="eyebrow">Every occasion</span>
-            <h2>Invitations for life&apos;s <em>best moments</em></h2>
-            <div className="ornament" aria-hidden="true">✦</div>
-            <p>From an elegant wedding suite to a sparkling New Year party, there is a design for your day.</p>
           </Reveal>
-          <div className="cards-grid">
-            {CATEGORIES.map((cat, i) => (
-              <Reveal key={cat.id} variant="scale" delay={(i % 3) * 110}>
-                <article className="card category-card">
-                  <div className={`category-scene scene-${cat.id}`} aria-hidden="true">
-                    <div>
-                      <span className="scene-icon">{cat.icon}</span>
-                      <p className="scene-line">{SCENE_LINES[cat.id]}</p>
+
+          <motion.div className="hero-visual" style={{ y: reduceMotion ? 0 : heroDrift }}>
+            <div className="hero-stage" role="group" aria-label="Bytellia invitation previews">
+              <span className="hero-arch" aria-hidden="true" />
+              {heroPhones.map((phone) => (
+                <InvitationPhone
+                  key={phone.id}
+                  {...phone}
+                  paused={motionPaused}
+                  reduceMotion={reduceMotion}
+                />
+              ))}
+              <span className="hero-seal" aria-hidden="true" />
+              <p className="hero-caption">Made for the moment you are gathering for.</p>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      <div className="event-marquee" role="region" aria-label="Occasions for a Bytellia invitation">
+        <div className="marquee-window">
+          <motion.div
+            className="marquee-track"
+            animate={reduceMotion || motionPaused ? { x: '0%' } : { x: ['0%', '-50%'] }}
+            transition={reduceMotion || motionPaused
+              ? { duration: 0 }
+              : { duration: 28, ease: 'linear', repeat: Infinity }}
+          >
+            {[0, 1].map((copy) => (
+              <div className="marquee-group" key={copy} aria-hidden={copy === 1}>
+                {EVENT_TYPES.map((event) => (
+                  <span key={`${copy}-${event}`}>{event}<i aria-hidden="true" /></span>
+                ))}
+              </div>
+            ))}
+          </motion.div>
+        </div>
+        {!reduceMotion && (
+          <button
+            type="button"
+            className="motion-toggle"
+            aria-pressed={motionPaused}
+            onClick={() => setMotionPaused((paused) => !paused)}
+          >
+            {motionPaused ? 'Resume motion' : 'Pause motion'}
+          </button>
+        )}
+      </div>
+
+      <section className="difference-section">
+        <div className="container difference-grid">
+          <div className="difference-visual-wrap">
+            <Reveal className="difference-visual">
+              <div className="difference-frame">
+                <img
+                  src="/previews/blush-garden.webp"
+                  alt="Blush Garden digital wedding invitation"
+                  width="390"
+                  height="844"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </Reveal>
+          </div>
+          <div className="difference-copy">
+            <Reveal>
+              <p className="eyebrow">The Bytellia difference</p>
+              <h2>More than the details. A feeling before the day.</h2>
+            </Reveal>
+            <div className="benefit-list">
+              {BENEFITS.map(([number, title, text], index) => (
+                <Reveal className="benefit-item" delay={index * 80} key={number}>
+                  <span>{number}</span>
+                  <div>
+                    <h3>{title}</h3>
+                    <p>{text}</p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section featured-section">
+        <div className="container">
+          <Reveal className="section-heading-row">
+            <div>
+              <p className="eyebrow">A few from the collection</p>
+              <h2>Start with a design you can make yours.</h2>
+            </div>
+            <button type="button" className="text-link" onClick={() => onNavigate('templates')}>
+              See all invitation designs
+            </button>
+          </Reveal>
+          <div className="featured-grid">
+            {featured.map((template, index) => (
+              <Reveal className="featured-card" delay={index * 100} key={template.id}>
+                <motion.article
+                  className="template-card"
+                  whileHover={reduceMotion ? undefined : { y: -8, rotateX: 1.5, rotateY: index === 1 ? 1 : -1 }}
+                  transition={{ type: 'spring', stiffness: 220, damping: 22 }}
+                >
+                  <div className="template-card-preview">
+                    <img
+                      src={template.previewImage}
+                      alt={`${template.name} invitation preview`}
+                      width="390"
+                      height="844"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <div className="template-card-body">
+                    <p className="template-category">{template.categoryName}</p>
+                    <h3>{template.name}</h3>
+                    <p>{template.description}</p>
+                    <div className="card-actions">
+                      <a className="btn btn-secondary" href={template.demo} target="_blank" rel="noreferrer">
+                        Open preview
+                      </a>
+                      <button type="button" className="btn btn-primary" onClick={() => chooseTemplate(template)}>
+                        Choose design
+                      </button>
                     </div>
                   </div>
-                  <div className="category-body">
-                    <h3>{cat.name}</h3>
-                    <p>{cat.blurb}</p>
-                    <a className="category-link" href={`#/templates?category=${cat.id}`}>
-                      See {cat.name.toLowerCase()} styles <span aria-hidden="true">→</span>
-                    </a>
-                  </div>
-                </article>
+                </motion.article>
               </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* How it works */}
-      <section className="section alt-section">
-        <div className="container">
-          <Reveal className="section-head">
-            <span className="eyebrow">How it works</span>
-            <h2>From idea to inbox in <em>three steps</em></h2>
-            <div className="ornament" aria-hidden="true">✦</div>
-            <p>No design skills needed. You share the details, we design it for you.</p>
+      <section className="section included-section">
+        <div className="container included-layout">
+          <Reveal className="included-heading">
+            <p className="eyebrow">The finished invitation</p>
+            <h2>Every detail has a purpose.</h2>
+            <p>Designed to carry the practical information and the atmosphere of your event.</p>
           </Reveal>
-          <div className="steps">
-            {STEPS.map((step, i) => (
-              <Reveal key={step.title} delay={i * 140}>
-                <article className="step">
-                  <div className="step-num" aria-hidden="true">{i + 1}</div>
-                  <h3>{step.title}</h3>
-                  <p>{step.text}</p>
-                </article>
+          <div className="included-grid">
+            {INCLUDED.map(([title, text], index) => (
+              <Reveal className="included-item" delay={index * 70} key={title}>
+                <span className="included-number">0{index + 1}</span>
+                <h3>{title}</h3>
+                <p>{text}</p>
               </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Featured templates teaser */}
-      <section className="section">
-        <div className="container">
-          <Reveal className="section-head">
-            <span className="eyebrow">Featured designs</span>
-            <h2>A first look at <em>our styles</em></h2>
-            <div className="ornament" aria-hidden="true">✦</div>
-            <p>Real template demos are being added by our team — here is the flavour of what is coming.</p>
+      <section className="section process-section">
+        <div className="container process-layout">
+          <Reveal className="process-heading">
+            <p className="eyebrow">From idea to invitation</p>
+            <h2>A personal process, from first choice to final link.</h2>
           </Reveal>
-          <div className="cards-grid">
-            {TEMPLATE_TEASERS.map((tpl, i) => (
-              <Reveal key={tpl.id} variant="scale" delay={i * 120}>
-                <article className="card template-card">
-                  <div className={`template-art ${tpl.art}`} aria-hidden="true">
-                    <div className="template-art-inner">{tpl.line}</div>
-                  </div>
-                  <div className="template-body">
-                    <span className="tag">{tpl.occasion}</span>
-                    <h3>{tpl.name}</h3>
-                    <p>Live demo arriving soon — order this style and we will build it around your event.</p>
-                  </div>
-                </article>
+          <div className="process-list">
+            {[
+              ['Choose your design', 'Browse the collection and select a style that fits your celebration.'],
+              ['Share event details', 'Send names, dates, venue information and other details on WhatsApp.'],
+              ['Receive the invitation', 'Bytellia creates the invitation and provides the completed shareable link.'],
+            ].map(([title, text], index) => (
+              <Reveal className="process-step" delay={index * 100} key={title}>
+                <span>{String(index + 1).padStart(2, '0')}</span>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </div>
               </Reveal>
             ))}
           </div>
-          <p style={{ textAlign: 'center', marginTop: 36 }}>
-            <button type="button" className="btn btn-primary" onClick={() => onNavigate('templates')}>
-              See all templates
+        </div>
+      </section>
+
+      <section className="section pricing-preview-section">
+        <div className="container">
+          <Reveal className="section-heading-row">
+            <div>
+              <p className="eyebrow">Invitation packages</p>
+              <h2>Choose the level of detail you need.</h2>
+            </div>
+            <button type="button" className="text-link" onClick={() => onNavigate('started')}>
+              Compare all packages
             </button>
-          </p>
-        </div>
-      </section>
-
-      {/* Pricing teaser */}
-      <section className="section alt-section">
-        <div className="container">
-          <Reveal className="section-head">
-            <span className="eyebrow">Simple pricing</span>
-            <h2>One payment, <em>every guest included</em></h2>
-            <div className="ornament" aria-hidden="true">✦</div>
-            <p>No per-guest fees and no printing costs. Pay once, share with everyone.</p>
           </Reveal>
           <div className="pricing-grid">
-            {PRICING_PLANS.map((plan, i) => (
-              <Reveal key={plan.id} delay={i * 120}>
-                <PlanCard plan={plan} onBuy={setOrderPlan} />
+            {PRICING_PLANS.map((plan, index) => (
+              <Reveal className="pricing-wrap" delay={index * 90} key={plan.id}>
+                <motion.article
+                  className={`pricing-card${plan.id === 'standard' ? ' featured-plan' : ''}`}
+                  whileHover={reduceMotion ? undefined : { y: -8, rotateX: 1, rotateY: index === 1 ? 0 : index === 0 ? 1.5 : -1.5 }}
+                  transition={{ type: 'spring', stiffness: 220, damping: 22 }}
+                >
+                  <p className="plan-name">{plan.name}</p>
+                  <p className="plan-price">${plan.price}</p>
+                  <p>{plan.tagline}</p>
+                  <ul>
+                    {plan.features.map((feature) => <li key={feature}>{feature}</li>)}
+                  </ul>
+                  <button type="button" className="btn btn-primary" onClick={() => onNavigate(`started?package=${plan.id}`)}>
+                    Choose {plan.name}
+                  </button>
+                </motion.article>
               </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* FAQ teaser */}
-      <section className="section">
-        <div className="container">
-          <Reveal className="section-head">
-            <span className="eyebrow">Questions</span>
-            <h2>Frequently asked questions</h2>
+      <section className="section faq-section">
+        <div className="container faq-layout">
+          <Reveal>
+            <p className="eyebrow">Good to know</p>
+            <h2>Questions before you begin?</h2>
           </Reveal>
-          <FaqAccordion items={FAQS.slice(0, 3)} idPrefix="home" />
-          <p style={{ textAlign: 'center', marginTop: 32 }}>
-            <button type="button" className="btn btn-ghost" onClick={() => onNavigate('faq')}>
-              Read all FAQs
-            </button>
-          </p>
+          <div className="faq-list">
+            {FAQS.map(([question, answer], index) => (
+              <div className={`faq-item${openFaq === index ? ' open' : ''}`} key={question}>
+                <h3>
+                  <button
+                    type="button"
+                    aria-expanded={openFaq === index}
+                    onClick={() => setOpenFaq(openFaq === index ? -1 : index)}
+                  >
+                    <span>{question}</span>
+                    <span className="faq-icon" aria-hidden="true" />
+                  </button>
+                </h3>
+                <div className="faq-answer"><p>{answer}</p></div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="section">
-        <div className="container">
-          <Reveal className="cta-band">
-            <h2>Your celebration deserves a <em>beautiful beginning</em></h2>
-            <p>
-              Tell us about your event on WhatsApp and we will craft an animated
-              invitation your guests will remember — ready in 2–3 days.
-            </p>
-            {/* TODO: WHATSAPP_NUMBER in src/data/site.js is a placeholder — replace with the real number. */}
-            <div className="cta-actions">
-              <button type="button" className="btn btn-gold" onClick={() => onNavigate('builder')}>
-                Create my free preview
+      <section className="final-cta">
+        <div className="container final-cta-inner">
+          <Reveal>
+            <p className="eyebrow">A good place to begin</p>
+            <h2>Give your celebration a beautiful first impression.</h2>
+            <p>Choose a design or tell Bytellia what you have in mind.</p>
+            <div className="hero-actions">
+              <button type="button" className="btn btn-primary" onClick={() => onNavigate('templates')}>
+                Browse invitation designs
               </button>
-              <a
-                className="btn btn-ghost-light"
-                href={whatsappLink('Hello ADM Invitations! I would like an animated invitation for my event.')}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Start on WhatsApp
-              </a>
+              <button type="button" className="btn btn-secondary" onClick={() => onNavigate('started')}>
+                See package options
+              </button>
             </div>
           </Reveal>
         </div>
       </section>
-      {orderPlan && <OrderModal plan={orderPlan} onClose={() => setOrderPlan(null)} />}
     </main>
   );
 }

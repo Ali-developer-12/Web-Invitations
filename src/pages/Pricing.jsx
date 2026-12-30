@@ -1,147 +1,129 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import Reveal from '../components/Reveal.jsx';
-import OrderModal from '../components/OrderModal.jsx';
-import PlanCard from '../components/PlanCard.jsx';
-import FaqAccordion from '../components/FaqAccordion.jsx';
-import { FAQS, PRICING_PLANS, whatsappLink } from '../data/site.js';
-import { ADD_ONS, PLAN_COMPARISON } from '../data/pricing.js';
-
-function CellValue({ value }) {
-  if (value === true) return <span className="compare-yes" aria-label="Included">✓</span>;
-  if (value === false) return <span className="compare-no" aria-label="Not included">—</span>;
-  return <span>{value}</span>;
-}
+import { PRICING_PLANS, whatsappLink } from '../data/site.js';
+import { TEMPLATES } from '../data/templates.js';
 
 export default function Pricing({ onNavigate }) {
-  const [orderPlan, setOrderPlan] = useState(null);
+  const params = new URLSearchParams(window.location.hash.split('?')[1] || '');
+  const reduceMotion = Boolean(useReducedMotion());
+  const initialTemplateId = params.get('template') || '';
+  const [templateId, setTemplateId] = useState(initialTemplateId);
+  const [packageId, setPackageId] = useState(params.get('package') || 'standard');
+
+  const selectedTemplate = useMemo(
+    () => TEMPLATES.find((template) => template.id === templateId),
+    [templateId],
+  );
+
+  const orderLink = (plan) => {
+    const templateText = selectedTemplate
+      ? ` I am interested in the ${selectedTemplate.name} design.`
+      : ' I have not selected a template yet.';
+    const message = `Hello Bytellia, I would like to order the ${plan.name} digital invitation package ($${plan.price}).${templateText} Please guide me through the next steps.`;
+    return whatsappLink(message);
+  };
 
   return (
     <main>
       <section className="page-hero">
         <div className="container">
-          <span className="eyebrow" >Simple, honest pricing</span>
-          <h1>Priced per invitation, <em>not per guest</em></h1>
-          <p>
-            Invite 20 people or 500 — the price stays the same. One payment,
-            one beautiful link, and no printing or postage costs.
-          </p>
-          <div className="hero-proof" aria-label="Pricing benefits">
-            <span>Free preview first</span>
-            <span>No per-guest fees</span>
-            <span>Ready in 2–3 days</span>
-          </div>
-        </div>
-      </section>
-
-      <section className="section pricing-page-section">
-        <div className="container">
-          <div className="pricing-grid">
-            {PRICING_PLANS.map((plan) => (
-              <Reveal key={plan.id}>
-                <PlanCard
-                  plan={plan}
-                  headingLevel={2}
-                  onBuy={setOrderPlan}
-                  note="See your preview before you pay."
-                />
-              </Reveal>
-            ))}
-          </div>
-
-          <Reveal className="preview-promise">
-            <span className="promise-icon" aria-hidden="true">👀</span>
-            <div>
-              <h2>See it before you pay</h2>
-              <p>
-                We prepare a preview with your details first. Check the names,
-                date and design, ask for tweaks, and only pay when you’re happy
-                to share it with guests.
-              </p>
-            </div>
-            <a
-              className="btn btn-gold"
-              href={whatsappLink('Hello Web Invitations! I would like to see a free invitation preview. My event details are: ')}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Request free preview
-            </a>
+          <Reveal>
+            <p className="eyebrow">Let's Get Started</p>
+            <h1>Choose a package and begin on WhatsApp.</h1>
+            <p>Select a design if you have one in mind. You can also begin without a template.</p>
           </Reveal>
         </div>
       </section>
 
-      <section className="section alt-section">
+      <section className="section selection-pricing">
         <div className="container">
-          <Reveal className="section-head">
-            <span className="eyebrow">Compare plans</span>
-            <h2>Everything side by side</h2>
-            <p>No surprises — here is exactly what each plan includes.</p>
-          </Reveal>
-
-          <div className="compare-wrap" tabIndex="0" aria-label="Scrollable plan comparison table">
-            <table className="compare-table">
-              <caption className="sr-only">Feature comparison for Essential, Premium and Luxury plans</caption>
-              <thead>
-                <tr>
-                  <th scope="col">Feature</th>
-                  {PRICING_PLANS.map((plan) => (
-                    <th scope="col" key={plan.id} className={plan.featured ? 'featured-col' : ''}>
-                      {plan.name}<span>${plan.price}</span>
-                    </th>
+          <Reveal>
+            <div className="selection-panel">
+              <label>
+                <span>Selected template</span>
+                <select value={templateId} onChange={(event) => setTemplateId(event.target.value)}>
+                  <option value="">No template selected</option>
+                  {TEMPLATES.map((template) => (
+                    <option value={template.id} key={template.id}>{template.name}</option>
                   ))}
-                </tr>
-              </thead>
-              <tbody>
-                {PLAN_COMPARISON.map((row) => (
-                  <tr key={row.feature}>
-                    <th scope="row">{row.feature}</th>
-                    <td><CellValue value={row.essential} /></td>
-                    <td className="featured-col"><CellValue value={row.premium} /></td>
-                    <td><CellValue value={row.luxury} /></td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          <Reveal className="section-head addons-head">
-            <span className="eyebrow">Optional extras</span>
-            <h2>Make it even more yours</h2>
-            <p>Add these to any plan when you order on WhatsApp.</p>
+                </select>
+              </label>
+              <button type="button" className="text-link" onClick={() => onNavigate('templates')}>
+                Browse templates
+              </button>
+            </div>
           </Reveal>
-          <div className="addons-grid">
-            {ADD_ONS.map((addon) => (
-              <Reveal key={addon.id}>
-                <article className="addon-card">
-                  <span aria-hidden="true">{addon.icon}</span>
-                  <h3>{addon.name}</h3>
-                  <p>{addon.description}</p>
-                  <strong>{addon.price}</strong>
-                </article>
+
+          <div className="pricing-grid">
+            {PRICING_PLANS.map((plan, index) => (
+              <Reveal className="pricing-wrap" delay={index * 100} key={plan.id}>
+                <motion.article
+                  className={`pricing-card package-${plan.id}${packageId === plan.id ? ' selected' : ''}`}
+                  whileHover={reduceMotion ? undefined : { y: -8, rotateX: 1.2, rotateY: index === 1 ? 0 : index === 0 ? 1 : -1 }}
+                  transition={{ type: 'spring', stiffness: 220, damping: 22 }}
+                  aria-label={`${plan.name} package, $${plan.price}`}
+                >
+                  <p className="plan-name">{plan.name}</p>
+                  <p className="plan-price">${plan.price}</p>
+                  <p>{plan.tagline}</p>
+                  <ul>
+                    {plan.features.map((feature) => <li key={feature}>{feature}</li>)}
+                  </ul>
+                  <button
+                    type="button"
+                    className="btn btn-primary"
+                    onClick={() => setPackageId(plan.id)}
+                    aria-pressed={packageId === plan.id}
+                  >
+                    Select {plan.name}
+                  </button>
+                  <a
+                    className="btn btn-secondary"
+                    href={orderLink(plan)}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Order on WhatsApp
+                  </a>
+                </motion.article>
               </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="section">
+      <section className="section process-section">
         <div className="container">
-          <Reveal className="section-head">
-            <span className="eyebrow">Pricing questions</span>
-            <h2>Before you decide</h2>
+          <Reveal>
+            <p className="eyebrow">What happens next</p>
+            <h2>Simple from selection to shareable link.</h2>
           </Reveal>
-          <FaqAccordion items={FAQS.slice(0, 4)} idPrefix="pricing" />
-          <p className="center-actions">
-            <button type="button" className="btn btn-ghost" onClick={() => onNavigate('templates')}>
-              Browse templates first
-            </button>
-            <button type="button" className="btn btn-primary" onClick={() => onNavigate('builder')}>
-              Create a free preview
-            </button>
-          </p>
+          <ol className="process-grid">
+            {[
+              ['Choose a package', 'Compare the three options.'],
+              ['Select a design', 'Choose a template or begin without one.'],
+              ['Contact Bytellia', 'Send the prefilled WhatsApp message.'],
+              ['Share event details', 'Confirm names, date, venue and details.'],
+              ['Invitation creation', 'Bytellia personalises the digital invitation.'],
+              ['Receive the link', 'Review and receive the finished invitation.'],
+              ['Share it freely', 'Send the link to anyone you choose.'],
+            ].map(([title, text], index) => (
+              <motion.li
+                key={title}
+                initial={reduceMotion ? false : { opacity: 0, y: 22 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{ duration: reduceMotion ? 0 : 0.55, delay: reduceMotion ? 0 : index * 0.055 }}
+              >
+                <span>{String(index + 1).padStart(2, '0')}</span>
+                <h2>{title}</h2>
+                <p>{text}</p>
+              </motion.li>
+            ))}
+          </ol>
         </div>
       </section>
-      {orderPlan && <OrderModal plan={orderPlan} onClose={() => setOrderPlan(null)} />}
     </main>
   );
 }
